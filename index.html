@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hariniii Princess ehhhhh!!! | New Year 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #f7cfe0;
+  --lavender: #dcd2fa;
+  --deep: #765b91;
+  --text: #594765;
+  --white: #fffaff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #fff0f6, #eee7ff, #fce8f2);
+  overflow-x: hidden;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 23px;
+  background: linear-gradient(120deg, #eebbd5, #cbbcf4);
+  color: #543d68;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 8px 4px;
+  transition: .2s;
+}
+
+button:hover { transform: translateY(-2px); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 5vw, 3rem); }
+
+p { line-height: 1.8; }
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 65px 20px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fade .7s ease;
+}
+
+.screen.active { display: flex; }
+
+.content {
+  width: min(850px, 100%);
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.small { letter-spacing: 4px; text-transform: uppercase; font-size: 12px; }
+
+.card {
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 12px 40px rgba(120, 85, 145, .09);
+  margin: 22px auto;
+}
+
+.hero {
+  background: rgba(255,255,255,.35);
+  border-radius: 30px;
+  padding: 40px 20px;
+}
+
+.heart {
+  font-size: 35px;
+  margin: 15px;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.time-box {
+  background: rgba(255,255,255,.75);
+  border-radius: 18px;
+  padding: 20px 15px;
+  min-width: 90px;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--deep);
+}
+
+.time-box span { font-size: 12px; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 17px;
+  background: #f4e4f1;
+}
+
+.gallery figure { margin: 0; }
+
+.gallery figcaption {
+  font-size: 12px;
+  padding: 8px;
+}
+
+.upload-area {
+  background: rgba(255,255,255,.55);
+  border: 1px dashed #b69acb;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 20px 0;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  margin: 12px;
+}
+
+.poem {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.nav { margin-top: 30px; }
+
+.music-control {
+  position: fixed;
+  right: 15px;
+  top: 15px;
+  z-index: 10;
+  background: rgba(255,255,255,.85);
+  border: 1px solid #eadcf4;
+  padding: 9px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+}
+
+.admin-link {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font-size: 11px;
+  opacity: .55;
+  background: rgba(255,255,255,.7);
+  padding: 8px 12px;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(35,20,45,.88);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  border-radius: 15px;
+}
+
+footer { font-size: 12px; opacity: .65; margin-top: 35px; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:500px) {
+  .time-box { min-width: 68px; padding: 14px 9px; }
+  .time-box strong { font-size: 1.5rem; }
+  .card { padding: 22px 16px; }
+}
+
+.album-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.album-heading h3 {
+  margin: 0;
+}
+
+#photoCount {
+  font-size: 12px;
+  color: #9278a5;
+}
+
+.upload-label {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #eebbd5, #cbbcf4);
+  color: #543d68;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#photoUpload {
+  display: none;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.album-item {
+  background: white;
+  padding: 9px 9px 16px;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(100, 70, 120, .12);
+  transform: rotate(-1deg);
+  transition: .25s;
+  cursor: pointer;
+}
+
+.album-item:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.album-item:hover {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.album-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.album-item p {
+  margin: 8px 0 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+}
+
+#emptyAlbum {
+  padding: 35px 10px;
+  background: rgba(255,255,255,.4);
+  border-radius: 20px;
+  color: #9278a5;
+}
+body.celebration {
+  background: radial-gradient(circle, #173b75, #050c25);
+  color: #ffd700;
+  transition: background 2s ease, color 2s ease;
+}
+
+body.celebration .card {
+  background: rgba(15, 35, 80, 0.8);
+  border: 1px solid #ffd700;
+  color: #fff4c2;
+}
+
+body.celebration button {
+  background: linear-gradient(45deg, #b8860b, #ffd700);
+  color: #061332;
+  box-shadow: 0 0 15px #ffd700;
+}
+
+body.celebration h1,
+body.celebration h2 {
+  color: #ffd700;
+  text-shadow: 0 0 15px #ffd700;
+}
+
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}</style>
+</head>
+
+<body><canvas id="fireworksCanvas"></canvas>
+
+<button class="music-control" onclick="toggleTrailer()" id="musicButton">
+  ♫ Play trailer
+</button>
+
+<!-- WELCOME PAGE -->
+<section class="screen active" id="welcome">
+  <div class="content hero">
+    <div class="small">A little surprise for someone special</div>
+    <div class="heart">🌷</div>
+    <h1>Hey, Hariniiii Akkkaaa!</h1>
+    <p>
+      Akkkaaaaa!!🫣🤭
+
+Something special is waiting for you pahhh!!🎁
+
+This time I don't wanna wish you just like everyone else. I have planned something different for youuu!!😁
+
+There are some things I wanna tell you, some wishes I wanna make, some feelings I wanna express and some promises I wanna ask from you.
+
+I've divided everything into different parts, so please read everything properly pahh!!😭🤍
+
+And one thing... your 2K27 gift is already here. Guess whooo??😁
+
+WAIT FOR IT PRINCESSSS!!👑🫶🏼
+    </p>
+    <p>Some surprises are better when they arrive slowly...</p>
+    <button onclick="enterExperience()">Open your little surprise ♡</button>
+    <footer>Made with lots of memories and affection.</footer>
+  </div>
+</section>
+
+<!-- COUNTDOWN PAGE -->
+<section class="screen" id="countdown">
+  <div class="content">
+    <div class="small">The next chapter begins in</div>
+    <h2>Until 2027 ✨</h2>
+    <p>A new year. New memories. The same special bond.</p>
+
+    <div class="timer">
+      <div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
+      <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+      <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+      <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Something is waiting for you...</h3>
+      <p>Until then, let the little trailer play and enjoy the memories.</p>
+      <button id="continueButton" onclick="showScreen('bond')" disabled>
+        The surprise is waiting...
+      </button>
+    </div>
+    <p class="small">01 • 01 • 2027</p>
+  </div>
+</section>
+
+<!-- BOND PAGE -->
+<section class="screen" id="bond">
+  <div class="content">
+    <div class="small">A FEW PROMISES FROM YOU</div>
+    <h2>Promise me, Akka. 🥹🫀</h2>
+    <div class="card">
+      <p class="poem">
+There are a few things I wanna ask you for this year.
+
+Not big things, not impossible things.
+
+Just little promises that would mean a lot to me.
+
+Promise me that...
+
+1.You'll always try to be happy.
+
+2.Sad ana, you'll share it with me.
+
+3.You won't face every problem alone.
+
+4.Thaniya iruntha, you'll come and talk to me.
+
+5.Lonely ah feel ana, you can run to me.
+
+6.Bayama iruntha, you'll tell me.
+
+7.Uncomfortable ah iruntha, you won't hesitate to speak up.
+
+8.Safe ah illana, you'll immediately seek help.
+
+9.Enna nadanthaalum, thambi ta odi vanthu pesuva.
+
+10 Others pesuratha one ear la vangi innoru ear la vituruva, unless it's genuine advice.
+
+11.Overthink panni un happiness ah spoil panna maata.
+
+12.Down ana, thambi ta vanthuruva.
+
+13.Un safety la romba concerned ah iruppa.
+
+14.Namma bond ah easy ah give up panna maata.
+
+15.Thambi kuda indha bond ah maintain pannuva.
+
+16.Thambi kuda neraiya time spend panni memories create pannuva.
+
+17.Un life la irukkura other genuine relationships kum importance kuduppa.
+
+18.Enna mudinja alavukku happy ah vachupa.
+
+19.Thambi ah un life la special ah consider pannuva.
+
+20.Namma bond always special ah maintain pannuva.
+
+And one last thing...
+
+I don't expect you to promise all these just for the sake of saying yes.
+
+I genuinely want you to mean them.
+
+I want you to be happy, safe, confident and comfortable being yourself.
+
+And whenever life gets difficult, remember that you have a thambi who genuinely cares about you.
+
+Ethula ipove promise me that you will nu...
+
+
+      </p>
+    </div>
+    <p>ENMELE PROMISE PANNU PAHHH!! 🥹🤍
+
+Innum vera neraiya irukku. Innum neraiya promises kekkanum.
+
+But athalam later...
+
+For now, these 20 are enough.😁
+
+Your Thambi, Always. 🫀</p>
+<div class="nav">
+  <button onclick="showScreen('countdown')">Back</button>
+  <button onclick="showScreen('song')">A song for you →</button>
+</div>
+  </div>
+</section>
+
+
+
+
+
+<!-- SONG PAGE -->
+<section class="screen" id="song">
+  <div class="content">
+    <div class="small">A little piece of my heart</div>
+    <h2>A Song For You 🎶</h2>
+    <div class="card">
+      <h3>The trailer</h3>
+      <p>A small preview of something made especially for you.</p>
+      <button onclick="toggleTrailer()">Play / Pause trailer</button>
+    </div>
+
+    <div class="card" id="fullSongArea">
+      <h3>And now... the full song</h3>
+      <p id="songLockMessage">The full song is waiting for 1 January 2027. 💗</p>
+      <audio id="fullSong" controls preload="none" style="width:100%; display:none;">
+        <source src="trailer.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="nav"><button onclick="showScreen('letter')">A little letter →</button></div>
+  </div><button onclick="showScreen('bond')">Back</button>
+</section>
+
+<!-- LETTER PAGE -->
+<section class="screen" id="letter">
+  <div class="content">
+    <div class="small">A few words from me</div>
+    <h2>Dear Harini, 💌</h2>
+    <div class="card">
+      <p class="poem">
+I don't know how to put every memory into words,
+but I know that I'm grateful for this bond.
+
+Thank you for the laughs,
+the random talks,
+the silly moments,
+and all the little things that became memories.
+
+Life will take us through different chapters.
+There will be new places, new people,
+and new responsibilities.
+
+But I hope this bond remains a beautiful part
+of both our stories.
+
+I wish you a year filled with happiness,
+peace, courage, achievements,
+and countless reasons to smile.
+
+Happy New Year, Harini! 💗
+      </p>
+    </div>
+    <div class="nav"><button onclick="showScreen('song')">Back</button><button onclick="showScreen('final')">One last thing →</button></div>
+  </div>
+</section>
+
+<!-- FINAL PAGE -->
+<section class="screen" id="final">
+  <div class="content hero">
+    <div class="heart">🎀 ✨ 💗</div>
+    <div class="small">A new chapter begins</div>
+    <h1>Happy New Year 2027!</h1>
+    <p>May this year be kinder, brighter, happier and full of beautiful surprises.</p>
+    <h2>Here's to more memories!</h2>
+    <p>With lots of love and good wishes. 🌷</p>
+    <button onclick="showScreen('welcome')">Visit again ↺</button>
+  </div>
+</section>
+
+<!-- ADMIN ACCESS -->
+<button class="admin-link" onclick="adminAccess()">Admin Shariq</button>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightboxImage" alt="Enlarged memory">
+</div>
+
+<!-- BACKGROUND TRAILER -->
+<audio id="trailer" loop>
+  <source src="music/trailer.mp3" type="audio/mpeg">
+</audio>
+<script>
+const newYear = new Date("2027-01-01T00:00:00+05:30").getTime();
+let adminPreview = false;
+
+function showScreen(id) {
+  const target = document.getElementById(id);
+
+  if (!target) {
+    console.log("Page not found:", id);
+    return;
+  }
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  target.classList.add("active");
+  window.scrollTo(0, 0);
+  updateSongAccess();
+}
+
+function enterExperience() {
+  showScreen("countdown");
+
+  const trailer = document.getElementById("trailer");
+
+  if (trailer && trailer.paused) {
+    trailer.volume = 0.7;
+    trailer.play().catch(() => {});
+  }
+}
+
+function toggleTrailer() {
+  const trailer = document.getElementById("trailer");
+
+  if (!trailer) return;
+
+  if (trailer.paused) {
+    trailer.volume = 0.7;
+    trailer.play().catch(() => {
+      alert("Trailer could not play. Check music/trailer.mp3.");
+    });
+  } else {
+    trailer.pause();
+  }
+
+  updateMusicButton();
+}
+
+function updateMusicButton() {
+  const trailer = document.getElementById("trailer");
+  const button = document.getElementById("musicButton");
+
+  if (trailer && button) {
+    button.textContent = trailer.paused
+      ? "♫ Play trailer"
+      : "Ⅱ Pause trailer";
+  }
+}
+
+function updateCountdown() {
+  const remaining = Math.max(0, newYear - Date.now());
+
+  const values = {
+    days: Math.floor(remaining / 86400000),
+    hours: Math.floor((remaining % 86400000) / 3600000),
+    minutes: Math.floor((remaining % 3600000) / 60000),
+    seconds: Math.floor((remaining % 60000) / 1000)
+  };
+
+  Object.keys(values).forEach(id => {
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.textContent = String(values[id]).padStart(2, "0");
+    }
+  });
+
+  if (remaining === 0) {
+    const button = document.getElementById("continueButton");
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Enter your surprise ♡";
+    }
+
+    if (!window.newYearCelebrated) {
+      window.newYearCelebrated = true;
+      startCelebration();
+    }
+  }
+
+  updateSongAccess();
+}
+
+function adminAccess() {
+  const pin = prompt("Enter admin PIN:");
+
+  if (pin === null) return;
+
+  if (pin === "25172010") {
+    adminPreview = true;
+
+    const button = document.getElementById("continueButton");
+    if (button) button.disabled = false;
+
+    showScreen("bond");
+  } else {
+    alert("Incorrect PIN.");
+  }
+}
+
+function updateSongAccess() {
+  const unlocked = Date.now() >= newYear || adminPreview;
+  const audio = document.getElementById("fullSong");
+  const message = document.getElementById("songLockMessage");
+
+  if (!audio || !message) return;
+
+  audio.style.display = unlocked ? "block" : "none";
+
+  message.textContent = unlocked
+    ? "The wait is over. This one's for you. 💗"
+    : "The full song is waiting for 1 January 2027. 💗";
+}
+
+const trailer = document.getElementById("trailer");
+
+if (trailer) {
+  trailer.addEventListener("play", updateMusicButton);
+  trailer.addEventListener("pause", updateMusicButton);
+
+  trailer.volume = 0.7;
+
+  trailer.play().catch(() => {
+    console.log("Browser blocked autoplay.");
+  });
+}
+
+updateCountdown();
+updateMusicButton();
+setInterval(updateCountdown, 1000);
+let celebrationStarted = false;
+
+window.startCelebration = function() {
+  if (celebrationStarted) return;
+
+  celebrationStarted = true;
+  document.body.classList.add("celebration");
+
+  const canvas = document.getElementById("fireworksCanvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function burst(x, y) {
+    const colors = [
+      "#FFD700", "#FFF1A8",
+      "#FFFFFF", "#4682FF"
+    ];
+
+    for (let i = 0; i < 80; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 6 + 2;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: colors[
+          Math.floor(Math.random() * colors.length)
+        ],
+        life: 1
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.04;
+      p.life -= 0.015;
+
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    particles = particles.filter(p => p.life > 0);
+
+    if (celebrationStarted) {
+      requestAnimationFrame(animate);
+    }
+  }
+
+  const fireworks = setInterval(() => {
+    burst(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * 0.75
+    );
+  }, 350);
+
+  animate();
+
+    setTimeout(() => {
+    clearInterval(fireworks);
+    celebrationStarted = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }, 8000);
+};
+
+console.log("Celebration function:", typeof startCelebration);
+
+</script>
+
+</body>
+</html>
+
