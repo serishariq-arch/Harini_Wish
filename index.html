@@ -1014,6 +1014,57 @@ footer { letter-spacing: .04em; }
 #page-progress {
   pointer-events: none !important;
 }
+    /* INDIVIDUAL MEMORY THEMES */
+
+#memoryPinPage,
+#memoryMessagePage {
+  --theme-bg1: #171329;
+  --theme-bg2: #302044;
+  --theme-accent: #e8c78b;
+  --theme-glow: rgba(232, 199, 139, .3);
+  --theme-text: #fff5ed;
+
+  background:
+    radial-gradient(circle at 15% 20%, var(--theme-glow), transparent 35%),
+    linear-gradient(135deg, var(--theme-bg1), var(--theme-bg2));
+
+  color: var(--theme-text);
+  transition: background 1s ease;
+}
+
+#memoryPinPage .memory-panel,
+#memoryMessagePage .memory-panel {
+  border: 1px solid var(--theme-accent);
+  box-shadow: 0 0 35px var(--theme-glow);
+  background: rgba(15, 12, 25, .72);
+  backdrop-filter: blur(18px);
+}
+
+#memoryPinPage h1,
+#memoryMessagePage h1,
+#memoryPinPage .memory-theme {
+  color: var(--theme-accent);
+}
+
+#memoryPinPage button,
+#memoryMessagePage button {
+  border-color: var(--theme-accent);
+}
+
+#pageMemoryMessage p {
+  animation: memoryReveal .8s ease both;
+}
+
+@keyframes memoryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
 </head>
 
@@ -2329,57 +2380,7 @@ function goToNextMemory() {
     openLevelPinPage(nextIndex);
   }
 }
-  /* INDIVIDUAL MEMORY THEMES */
 
-#memoryPinPage,
-#memoryMessagePage {
-  --theme-bg1: #171329;
-  --theme-bg2: #302044;
-  --theme-accent: #e8c78b;
-  --theme-glow: rgba(232, 199, 139, .3);
-  --theme-text: #fff5ed;
-
-  background:
-    radial-gradient(circle at 15% 20%, var(--theme-glow), transparent 35%),
-    linear-gradient(135deg, var(--theme-bg1), var(--theme-bg2));
-
-  color: var(--theme-text);
-  transition: background 1s ease;
-}
-
-#memoryPinPage .memory-panel,
-#memoryMessagePage .memory-panel {
-  border: 1px solid var(--theme-accent);
-  box-shadow: 0 0 35px var(--theme-glow);
-  background: rgba(15, 12, 25, .72);
-  backdrop-filter: blur(18px);
-}
-
-#memoryPinPage h1,
-#memoryMessagePage h1,
-#memoryPinPage .memory-theme {
-  color: var(--theme-accent);
-}
-
-#memoryPinPage button,
-#memoryMessagePage button {
-  border-color: var(--theme-accent);
-}
-
-#pageMemoryMessage p {
-  animation: memoryReveal .8s ease both;
-}
-
-@keyframes memoryReveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 </script>
 
 </body>
