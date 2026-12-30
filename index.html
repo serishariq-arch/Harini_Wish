@@ -1365,34 +1365,128 @@ Let's make more memories, laugh over silly things, fight over nonsense, support 
   </div>
 </section>
 
+<!-- MEMORY LEVEL SELECTION PAGE -->
 <section class="screen memory-screen" id="memoryRoom">
   <div class="content">
+
     <div class="memory-kicker">A little journey through our 2026</div>
     <h1>24 Hours, 24 Memories</h1>
+
     <div class="memory-panel">
+
       <div class="memory-clock" id="memoryClock">00:00:00</div>
-      <p class="memory-next" id="memoryStatus">Your next memory is waiting...</p>
-      <div class="memory-progress" id="memoryProgress" aria-label="Unlocked memories"></div>
-      <div class="memory-card card" id="memoryCard">
-        <div class="memory-theme" id="memoryTime">12:00 AM</div>
-        <h2 class="memory-chapter-title" id="memoryTitle">A New Year with my favourite akka 🎀</h2>
-        <div class="memory-message" id="memoryMessage"></div>
-      </div>
-      <div class="memory-nav">
-        <button id="memoryPrev" onclick="openMemoryChapter(memoryCurrent-1)">← Previous memory</button>
-        <button id="memoryNext" onclick="openMemoryChapter(memoryCurrent+1)">Next memory →</button>
-      </div>
-      <p class="memory-kicker" id="memoryFooter">Every hour. Every memory.</p>
+
+      <p class="memory-next" id="memoryStatus">
+        Your first memory is waiting...
+      </p>
+
+      <h2>Choose Your Level ✨</h2>
+
+      <p>Every hour brings a new memory. Every memory has its own key.</p>
+
+      <div class="memory-progress" id="memoryProgress"
+           aria-label="Unlocked memories"></div>
+
     </div>
-    <div class="memory-panel memory-final" id="memoryClosing" style="display:none;margin-top:20px;">
+
+    <div class="memory-panel memory-final" id="memoryClosing"
+         style="display:none;margin-top:20px;">
+
       <div class="memory-kicker">24 / 24</div>
       <h2>Every hour. Every memory.</h2>
       <p>A year of laughter, little moments, misunderstandings, lessons, and memories.</p>
       <h2>Happy New Year, Harini Akka 🤍</h2>
       <p>From your thambi, Shariq.</p>
       <div class="heart">✦ ✧ ✦</div>
+
     </div>
-    <div class="memory-nav"><button onclick="showScreen('final')">Return to New Year wish</button></div>
+
+    <div class="memory-nav">
+      <button onclick="showScreen('final')">
+        Return to New Year wish
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- INDIVIDUAL LEVEL PIN PAGE -->
+<section class="screen memory-screen" id="memoryPinPage">
+  <div class="content">
+
+    <div class="memory-kicker">One memory. One little key.</div>
+
+    <div class="memory-panel">
+
+      <div class="heart">🔐</div>
+
+      <h1 id="levelPinHeading">Level 01</h1>
+
+      <p id="levelPinTime">12:00 AM</p>
+
+      <h2 id="levelPinTitle">A New Year with my favourite akka 🎀</h2>
+
+      <p>Enter the four-digit PIN to open this memory.</p>
+
+      <input
+        class="memory-input"
+        id="levelPinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        aria-label="Level PIN"
+      >
+
+      <div class="memory-error" id="levelPinError"></div>
+
+      <button onclick="verifyLevelPin()">
+        Unlock this memory ♡
+      </button>
+
+      <div class="memory-nav">
+        <button onclick="showScreen('memoryRoom')">
+          ← Back to levels
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- INDIVIDUAL MEMORY MESSAGE PAGE -->
+<section class="screen memory-screen" id="memoryMessagePage">
+  <div class="content">
+
+    <div class="memory-kicker" id="messageLevelNumber">
+      MEMORY 01 / 24
+    </div>
+
+    <div class="memory-panel">
+
+      <div class="memory-theme" id="pageMemoryTime">12:00 AM</div>
+
+      <h1 id="pageMemoryTitle"></h1>
+
+      <div class="memory-message" id="pageMemoryMessage"></div>
+
+      <div class="memory-nav">
+
+        <button onclick="showScreen('memoryRoom')">
+          ← Back to levels
+        </button>
+
+        <button id="pageNextMemory" onclick="goToNextMemory()">
+          Next level →
+        </button>
+
+      </div>
+
+    </div>
+
   </div>
 </section>
 
@@ -1416,27 +1510,47 @@ let adminPreview = false;
 
 function showScreen(id) {
   const target = document.getElementById(id);
+
   if (!target) {
     console.log("Page not found:", id);
     return;
   }
 
   const current = document.querySelector(".screen.active");
+
   if (current === target) return;
 
   if (current) {
     current.classList.add("leaving");
-    setTimeout(() => current.classList.remove("active", "leaving"), 240);
+
+    setTimeout(() => {
+      current.classList.remove("active", "leaving");
+    }, 240);
   }
 
   target.classList.remove("leaving");
   target.classList.add("active");
+
+  const mainScreens = [
+    "welcome", "countdown", "bond",
+    "song", "letter", "final"
+  ];
+
   document.querySelectorAll("#page-dots button").forEach((dot, index) => {
-    dot.classList.toggle("current", index === ["welcome","countdown","bond","song","letter","final"].indexOf(id));
+    dot.classList.toggle(
+      "current",
+      index === mainScreens.indexOf(id)
+    );
   });
+
   window.scrollTo({ top: 0, behavior: "smooth" });
+
   updateSongAccess();
-  sparkleBurst(window.innerWidth / 2, Math.min(window.innerHeight * .28, 220), 14);
+  sparkleBurst(
+    window.innerWidth / 2,
+    Math.min(window.innerHeight * 0.28, 220),
+    14
+  );
 }
 
 function enterExperience() {
@@ -1925,9 +2039,9 @@ function renderMemoryProgress(count) {
 
     item.disabled = i >= count;
 
-    if (i < count) {
-      item.addEventListener("click", () => unlockMemoryLevel(i));
-    }
+if (i < count) {
+  item.addEventListener("click", () => openLevelPinPage(i));
+}
 
     grid.appendChild(item);
   }
@@ -1960,47 +2074,43 @@ function openMemoryChapter(index) {
 function updateMemoryClock() {
   const now = Date.now();
   const count = memoryUnlockedCount(now);
+
   const clock = document.getElementById("memoryClock");
   const status = document.getElementById("memoryStatus");
+
   if (!clock || !status) return;
+
   if (count < 24) {
     const nextAt = memoryStart + count * memoryHour;
-    clock.textContent = formatMemoryCountdown(nextAt-now);
+
+    clock.textContent = formatMemoryCountdown(nextAt - now);
+
     status.textContent = count === 0
       ? "Your first memory unlocks at midnight. The chapters will arrive one by one."
-      : `Memory ${count+1} unlocks in • ${formatMemoryCountdown(nextAt-now)}`;
+      : `Memory ${count + 1} unlocks in • ${formatMemoryCountdown(nextAt - now)}`;
   } else {
     clock.textContent = "24 / 24";
     status.textContent = "All 24 memories are here. Take your time. 🤍";
   }
-const card = document.getElementById("memoryCard");
 
-if (count === 0) {
-  card.style.display = "none";
-  document.getElementById("memoryPrev").style.display = "none";
-  document.getElementById("memoryNext").style.display = "none";
-}
-  document.getElementById("memoryClosing").style.display = count === 24 ? "block" : "none";
+  const closing = document.getElementById("memoryClosing");
+
+  if (closing) {
+    closing.style.display = count === 24 ? "block" : "none";
+  }
+
   renderMemoryProgress(count);
 }
+
 function startMemoryExperience() {
+  if (memoryTicker) {
+    clearInterval(memoryTicker);
+  }
+
   updateMemoryClock();
 
-  if (memoryTicker) clearInterval(memoryTicker);
-
   memoryTicker = setInterval(updateMemoryClock, 1000);
-
-  const count = memoryUnlockedCount();
-
-  document.getElementById("memoryCard").style.display = "none";
-
-  if (count === 0) {
-    memoryCurrent = 0;
-    document.getElementById("memoryPrev").style.display = "none";
-    document.getElementById("memoryNext").style.display = "none";
-  }
 }
-
 
 
 /* ── LITTLE INTERACTIVE SURPRISES ─────────────────────────── */
@@ -2125,6 +2235,89 @@ function unlockMemoryLevel(index) {
     openMemoryChapter(index);
   } else {
     alert("Incorrect PIN! Try again. 🤍");
+  }
+}
+let selectedMemoryLevel = 0;
+
+function openLevelPinPage(index) {
+  const count = memoryUnlockedCount();
+
+  if (index < 0 || index >= count || index >= 24) return;
+
+  selectedMemoryLevel = index;
+
+  const chapter = memoryChapters[index];
+
+  document.getElementById("levelPinHeading").textContent =
+    `Level ${String(index + 1).padStart(2, "0")}`;
+
+  document.getElementById("levelPinTime").textContent = chapter.time;
+  document.getElementById("levelPinTitle").textContent = chapter.title;
+
+  document.getElementById("levelPinInput").value = "";
+  document.getElementById("levelPinError").textContent = "";
+
+  showScreen("memoryPinPage");
+}
+
+function verifyLevelPin() {
+  const input = document.getElementById("levelPinInput");
+  const error = document.getElementById("levelPinError");
+
+  const entered = input.value.trim();
+
+  if (entered === memoryLevelPins[selectedMemoryLevel]) {
+    displayMemoryMessage(selectedMemoryLevel);
+  } else {
+    error.textContent = "Incorrect PIN. Please try again. 🤍";
+    input.value = "";
+    input.focus();
+  }
+}
+  function displayMemoryMessage(index) {
+  const count = memoryUnlockedCount();
+
+  if (index < 0 || index >= count || index >= 24) return;
+
+  memoryCurrent = index;
+
+  const chapter = memoryChapters[index];
+
+  document.getElementById("memoryMessagePage").dataset.chapter =
+    String(index + 1);
+
+  document.getElementById("messageLevelNumber").textContent =
+    `MEMORY ${String(index + 1).padStart(2, "0")} / 24`;
+
+  document.getElementById("pageMemoryTime").textContent = chapter.time;
+
+  document.getElementById("pageMemoryTitle").textContent = chapter.title;
+
+  const message = document.getElementById("pageMemoryMessage");
+
+  message.replaceChildren();
+
+  chapter.text.split(/\n\s*\n/).forEach((paragraph, i) => {
+    const p = document.createElement("p");
+
+    p.textContent = paragraph;
+    p.style.animationDelay = `${Math.min(i * 0.18, 1.4)}s`;
+
+    message.appendChild(p);
+  });
+
+  const nextButton = document.getElementById("pageNextMemory");
+
+  nextButton.disabled = index >= count - 1;
+
+  showScreen("memoryMessagePage");
+}
+
+function goToNextMemory() {
+  const nextIndex = memoryCurrent + 1;
+
+  if (nextIndex < memoryUnlockedCount() && nextIndex < 24) {
+    openLevelPinPage(nextIndex);
   }
 }
 </script>
