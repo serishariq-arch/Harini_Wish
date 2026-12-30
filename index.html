@@ -1985,6 +1985,61 @@ const memoryLevelPins = [
   "2817", "2918", "3019", "3120",
   "3221", "3322", "3423", "3524"
 ];
+  const memoryThemes = [
+  ["#171329","#39264d","#e8c78b"],
+  ["#241b3b","#51406d","#d9c5ff"],
+  ["#30143d","#702c77","#ff9bd2"],
+  ["#142b46","#365b79","#d5eaff"],
+  ["#103c3b","#226c62","#a9eed9"],
+  ["#47321b","#82602c","#ffd58a"],
+  ["#252b49","#51466b","#e5b8cb"],
+  ["#3c172b","#702d43","#e6bd72"],
+  ["#42243c","#79506c","#e6a9c7"],
+  ["#101c35","#293c5e","#c5d6f0"],
+  ["#26384e","#536c89","#d7e5ff"],
+  ["#512c35","#985c60","#ffd0aa"],
+  ["#243c32","#486d50","#d8e8c9"],
+  ["#713b32","#a85d42","#ffda81"],
+  ["#142f63","#285b9a","#a9d8ff"],
+  ["#20202b","#44364d","#c6b4dc"],
+  ["#321b3e","#673b70","#e4b5d6"],
+  ["#173b32","#376c50","#e6d6a0"],
+  ["#301b53","#594080","#f0d5a1"],
+  ["#493021","#855332","#ffc77e"],
+  ["#102f3a","#24606a","#e8ca8a"],
+  ["#1c2049","#414d83","#d9dcff"],
+  ["#4b203a","#a34d48","#ffbd87"],
+  ["#100f1d","#302443","#f1d69d"]
+];
+  function hexToRgba(hex, alpha) {
+  const value = hex.replace("#", "");
+
+  const r = parseInt(value.substring(0, 2), 16);
+  const g = parseInt(value.substring(2, 4), 16);
+  const b = parseInt(value.substring(4, 6), 16);
+
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function applyMemoryTheme(index) {
+  const theme = memoryThemes[index];
+
+  if (!theme) return;
+
+  ["memoryPinPage", "memoryMessagePage"].forEach(id => {
+    const page = document.getElementById(id);
+
+    if (!page) return;
+
+    page.style.setProperty("--theme-bg1", theme[0]);
+    page.style.setProperty("--theme-bg2", theme[1]);
+    page.style.setProperty("--theme-accent", theme[2]);
+    page.style.setProperty(
+      "--theme-glow",
+      hexToRgba(theme[2], 0.28)
+    );
+  });
+}
 function unlockMemoryGate() {
   const input = document.getElementById("memoryPin");
   const error = document.getElementById("memoryPinError");
@@ -2245,7 +2300,7 @@ function openLevelPinPage(index) {
   if (index < 0 || index >= count || index >= 24) return;
 
   selectedMemoryLevel = index;
-
+applyMemoryTheme(index);
   const chapter = memoryChapters[index];
 
   document.getElementById("levelPinHeading").textContent =
@@ -2280,7 +2335,7 @@ function verifyLevelPin() {
   if (index < 0 || index >= count || index >= 24) return;
 
   memoryCurrent = index;
-
+applyMemoryTheme(index);
   const chapter = memoryChapters[index];
 
   document.getElementById("memoryMessagePage").dataset.chapter =
@@ -2318,6 +2373,57 @@ function goToNextMemory() {
 
   if (nextIndex < memoryUnlockedCount() && nextIndex < 24) {
     openLevelPinPage(nextIndex);
+  }
+}
+  /* INDIVIDUAL MEMORY THEMES */
+
+#memoryPinPage,
+#memoryMessagePage {
+  --theme-bg1: #171329;
+  --theme-bg2: #302044;
+  --theme-accent: #e8c78b;
+  --theme-glow: rgba(232, 199, 139, .3);
+  --theme-text: #fff5ed;
+
+  background:
+    radial-gradient(circle at 15% 20%, var(--theme-glow), transparent 35%),
+    linear-gradient(135deg, var(--theme-bg1), var(--theme-bg2));
+
+  color: var(--theme-text);
+  transition: background 1s ease;
+}
+
+#memoryPinPage .memory-panel,
+#memoryMessagePage .memory-panel {
+  border: 1px solid var(--theme-accent);
+  box-shadow: 0 0 35px var(--theme-glow);
+  background: rgba(15, 12, 25, .72);
+  backdrop-filter: blur(18px);
+}
+
+#memoryPinPage h1,
+#memoryMessagePage h1,
+#memoryPinPage .memory-theme {
+  color: var(--theme-accent);
+}
+
+#memoryPinPage button,
+#memoryMessagePage button {
+  border-color: var(--theme-accent);
+}
+
+#pageMemoryMessage p {
+  animation: memoryReveal .8s ease both;
+}
+
+@keyframes memoryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 </script>
