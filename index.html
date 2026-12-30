@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hariniii Princess ehhhhh!!! | New Year 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #f2b6e8;
+  --lavender: #cdb7ff;
+  --deep: #8736a8;
+  --text: #4d285e;
+  --white: #fffaff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #e8d8ff, #f5c9f1, #d8c4ff);
+  overflow-x: hidden;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 23px;
+  background: linear-gradient(120deg, #c69aff, #f08adf, #d7b5ff);
+  color: #42194f;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 8px 4px;
+  transition: .2s;
+}
+
+button:hover { transform: translateY(-2px); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 5vw, 3rem); }
+
+p { line-height: 1.8; }
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 65px 20px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fade .7s ease;
+}
+
+.screen.active { display: flex; }
+
+.content {
+  width: min(850px, 100%);
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.small { letter-spacing: 4px; text-transform: uppercase; font-size: 12px; }
+
+.card {
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 12px 40px rgba(120, 45, 150, .14);
+  margin: 22px auto;
+}
+
+.hero {
+  background: rgba(255,255,255,.35);
+  border-radius: 30px;
+  padding: 40px 20px;
+}
+
+.heart {
+  font-size: 35px;
+  margin: 15px;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.time-box {
+  background: rgba(255,255,255,.75);
+  border-radius: 18px;
+  padding: 20px 15px;
+  min-width: 90px;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--deep);
+}
+
+.time-box span { font-size: 12px; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 17px;
+  background: #f0d8f5;
+}
+
+.gallery figure { margin: 0; }
+
+.gallery figcaption {
+  font-size: 12px;
+  padding: 8px;
+}
+
+.upload-area {
+  background: rgba(255,255,255,.55);
+  border: 1px dashed #a75bc5;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 20px 0;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  margin: 12px;
+}
+
+.poem {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.nav { margin-top: 30px; }
+
+.music-control {
+  position: fixed;
+  right: 15px;
+  top: 15px;
+  z-index: 10;
+  background: rgba(255,255,255,.85);
+  border: 1px solid #eadcf4;
+  padding: 9px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+}
+
+.admin-link {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font-size: 11px;
+  opacity: .55;
+  background: rgba(255,255,255,.7);
+  padding: 8px 12px;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(35,20,45,.88);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  border-radius: 15px;
+}
+
+footer { font-size: 12px; opacity: .65; margin-top: 35px; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:500px) {
+  .time-box { min-width: 68px; padding: 14px 9px; }
+  .time-box strong { font-size: 1.5rem; }
+  .card { padding: 22px 16px; }
+}
+
+.album-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.album-heading h3 {
+  margin: 0;
+}
+
+#photoCount {
+  font-size: 12px;
+  color: #8736a8;
+}
+
+.upload-label {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #c69aff, #f08adf, #d7b5ff);
+  color: #42194f;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#photoUpload {
+  display: none;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.album-item {
+  background: white;
+  padding: 9px 9px 16px;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(100, 70, 120, .12);
+  transform: rotate(-1deg);
+  transition: .25s;
+  cursor: pointer;
+}
+
+.album-item:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.album-item:hover {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.album-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.album-item p {
+  margin: 8px 0 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+}
+
+#emptyAlbum {
+  padding: 35px 10px;
+  background: rgba(255,255,255,.55);
+  border-radius: 20px;
+  color: #8736a8;
+}
+body.celebration {
+  background: radial-gradient(circle at top, #fff0bd 0%, #f7c6d8 48%, #b8324a 100%);
+  color: #8b1e32;
+  transition: background 2s ease, color 2s ease;
+}
+
+body.celebration .card {
+  background: rgba(255, 248, 225, 0.88);
+  border: 1px solid #d4a017;
+  color: #7a2434;
+}
+
+body.celebration button {
+  background: linear-gradient(45deg, #d4a017, #fff0a6, #ef9ab5);
+  color: #702033;
+  box-shadow: 0 0 15px rgba(212, 160, 23, .55);
+}
+
+body.celebration h1,
+body.celebration h2 {
+  color: #a3263e;
+  text-shadow: 0 0 15px rgba(212, 160, 23, .65);
+}
+
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+/* DARK LUXURY THEME: BLACK + LAVENDER + GOLD */
+:root {
+  --pink: #bda6e8;
+  --lavender: #9b7edd;
+  --deep: #d4af37;
+  --text: #f1eafa;
+  --white: #fffaf0;
+}
+body {
+  color: #f1eafa;
+  background: radial-gradient(ellipse at top, #211833 0%, #100d18 48%, #07060b 100%);
+}
+button,
+.upload-label {
+  background: linear-gradient(120deg, #9b7edd, #d4af37);
+  color: #100d18;
+  box-shadow: 0 5px 18px rgba(155, 126, 221, .22);
+}
+button:hover,
+.upload-label:hover {
+  filter: brightness(1.12);
+}
+.card {
+  background: linear-gradient(145deg, rgba(39, 29, 57, .94), rgba(19, 16, 27, .96));
+  border: 1px solid rgba(212, 175, 55, .42);
+  color: #f1eafa;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .38);
+}
+.hero {
+  background: linear-gradient(145deg, rgba(43, 31, 65, .82), rgba(13, 11, 20, .88));
+  border: 1px solid rgba(189, 166, 232, .28);
+}
+h1, h2, h3 {
+  color: #e3cb86;
+}
+.small {
+  color: #c8b4ef;
+}
+.heart {
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, .35));
+}
+.time-box {
+  background: linear-gradient(145deg, #251b35, #14101d);
+  border: 1px solid rgba(212, 175, 55, .5);
+  color: #f1eafa;
+  box-shadow: 0 7px 22px rgba(0, 0, 0, .3);
+}
+.time-box strong {
+  color: #e4c76f;
+}
+.time-box span {
+  color: #c8b4ef;
+}
+.gallery img {
+  background: #211833;
+  border: 1px solid rgba(212, 175, 55, .25);
+}
+.upload-area {
+  background: rgba(35, 26, 50, .8);
+  border: 1px dashed #bda6e8;
+  color: #f1eafa;
+}
+.upload-label {
+  color: #100d18;
+}
+#photoCount,
+#emptyAlbum {
+  color: #c8b4ef;
+}
+#emptyAlbum {
+  background: rgba(35, 26, 50, .75);
+}
+.album-item {
+  background: #211a2d;
+  color: #f1eafa;
+  border: 1px solid rgba(212, 175, 55, .3);
+}
+.album-item p {
+  color: #e8d9ad;
+}
+.music-control,
+.admin-link {
+  background: rgba(20, 16, 29, .94);
+  color: #e7d8ff;
+  border: 1px solid rgba(212, 175, 55, .55);
+}
+#lightbox {
+  background: rgba(5, 4, 9, .94);
+}
+footer {
+  color: #c8b4ef;
+}
+
+/* Keep the midnight celebration in the same black, lavender and gold palette */
+body.celebration {
+  background: radial-gradient(ellipse at top, #302044 0%, #120d1b 48%, #050408 100%);
+  color: #f2e6c2;
+  transition: background 2s ease, color 2s ease;
+}
+body.celebration .card {
+  background: linear-gradient(145deg, rgba(45, 33, 64, .97), rgba(15, 12, 22, .98));
+  border: 1px solid #d4af37;
+  color: #f4e9d0;
+}
+body.celebration .hero {
+  background: linear-gradient(145deg, rgba(48, 35, 69, .94), rgba(10, 8, 15, .96));
+}
+body.celebration button {
+  background: linear-gradient(45deg, #9b7edd, #d4af37, #f3df9b);
+  color: #100d18;
+  box-shadow: 0 0 18px rgba(212, 175, 55, .42);
+}
+body.celebration h1,
+body.celebration h2,
+body.celebration h3 {
+  color: #e8cd7b;
+  text-shadow: 0 0 14px rgba(212, 175, 55, .35);
+}
+body.celebration .time-box {
+  background: linear-gradient(145deg, #2a203b, #100d18);
+  border-color: #d4af37;
+}
+
+
+/* EXTRA ANIMATIONS — subtle midnight luxury */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .45;
+}
+body::before {
+  background:
+    radial-gradient(circle at 18% 24%, rgba(212,175,55,.16) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 18%, rgba(189,166,232,.2) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 62% 72%, rgba(212,175,55,.14) 0 1px, transparent 2px),
+    radial-gradient(circle at 32% 84%, rgba(189,166,232,.16) 0 1.5px, transparent 3px);
+  background-size: 190px 190px, 240px 240px, 210px 210px, 260px 260px;
+  animation: starDrift 32s linear infinite;
+}
+body::after {
+  background: radial-gradient(ellipse at 50% 0%, rgba(155,126,221,.10), transparent 58%);
+  animation: ambientGlow 8s ease-in-out infinite alternate;
+}
+.screen { position: relative; isolation: isolate; }
+.screen.active .content {
+  animation: contentArrive .9s cubic-bezier(.2,.75,.25,1) both;
+}
+.screen.active .content > * {
+  animation: riseIn .7s ease both;
+}
+.screen.active .content > *:nth-child(2) { animation-delay: .08s; }
+.screen.active .content > *:nth-child(3) { animation-delay: .16s; }
+.screen.active .content > *:nth-child(4) { animation-delay: .24s; }
+.screen.active .content > *:nth-child(5) { animation-delay: .32s; }
+.hero { animation: heroBreathe 6s ease-in-out infinite; }
+.heart {
+  display: inline-block;
+  animation: gentleFloat 3.2s ease-in-out infinite;
+}
+.card, .time-box, .album-item {
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212,175,55,.72);
+  box-shadow: 0 16px 42px rgba(0,0,0,.42), 0 0 22px rgba(155,126,221,.12);
+}
+.time-box { animation: timerGlow 4s ease-in-out infinite; }
+.time-box:nth-child(2) { animation-delay: .5s; }
+.time-box:nth-child(3) { animation-delay: 1s; }
+.time-box:nth-child(4) { animation-delay: 1.5s; }
+button, .upload-label {
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+}
+button::after, .upload-label::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 45%;
+  height: 220%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+button:hover::after, .upload-label:hover::after { left: 140%; }
+button:hover, .upload-label:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(212,175,55,.22);
+}
+h1, h2 { animation: titleShimmer 5s ease-in-out infinite; }
+.music-control { animation: controlFloat 5s ease-in-out infinite; }
+
+@keyframes starDrift {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(45px,-35px,0); }
+}
+@keyframes ambientGlow {
+  from { opacity: .45; transform: scale(1); }
+  to { opacity: .9; transform: scale(1.08); }
+}
+@keyframes contentArrive {
+  from { opacity: 0; transform: translateY(22px) scale(.985); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gentleFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+@keyframes heroBreathe {
+  0%,100% { box-shadow: 0 12px 38px rgba(0,0,0,.18), 0 0 0 rgba(212,175,55,0); }
+  50% { box-shadow: 0 16px 46px rgba(0,0,0,.28), 0 0 28px rgba(155,126,221,.12); }
+}
+@keyframes timerGlow {
+  0%,100% { box-shadow: 0 7px 22px rgba(0,0,0,.3); }
+  50% { box-shadow: 0 7px 25px rgba(212,175,55,.14), 0 0 12px rgba(155,126,221,.10); }
+}
+@keyframes titleShimmer {
+  0%,100% { text-shadow: 0 0 0 rgba(212,175,55,0); }
+  50% { text-shadow: 0 0 18px rgba(212,175,55,.22); }
+}
+@keyframes controlFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ── CINEMATIC EXPERIENCE LAYER ───────────────────────────── */
+:root {
+  --gold: #d4af37;
+  --gold-soft: #f3df9b;
+  --lavender-soft: #c8b4ef;
+}
+html { scroll-behavior: smooth; }
+body { position: relative; isolation: isolate; }
+#ambient-layer {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+  z-index: 0;
+}
+#ambient-layer .orb {
+  position: absolute; border-radius: 50%; filter: blur(2px);
+  opacity: .15; mix-blend-mode: screen;
+  animation: orbFloat 16s ease-in-out infinite alternate;
+}
+#ambient-layer .orb:nth-child(1) {
+  width: 330px; height: 330px; left: -110px; top: 12%;
+  background: radial-gradient(circle, #a88bea, transparent 68%);
+}
+#ambient-layer .orb:nth-child(2) {
+  width: 390px; height: 390px; right: -150px; top: 48%;
+  background: radial-gradient(circle, #d4af37, transparent 68%);
+  animation-delay: -5s;
+}
+#ambient-layer .orb:nth-child(3) {
+  width: 240px; height: 240px; left: 38%; bottom: -140px;
+  background: radial-gradient(circle, #9b7edd, transparent 70%);
+  animation-delay: -9s;
+}
+#starfield {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; opacity: .8;
+}
+.screen { z-index: 1; }
+.screen.active { animation: screenReveal .85s cubic-bezier(.2,.75,.2,1) both; }
+.screen.leaving { animation: screenLeave .28s ease both; pointer-events: none; }
+.content { position: relative; z-index: 1; }
+.hero, .card { backdrop-filter: blur(12px); }
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--turn, 0deg), transparent 0 62%, rgba(212,175,55,.8), rgba(189,166,232,.8), transparent 82%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: borderOrbit 9s linear infinite;
+}
+.hero > * { position: relative; z-index: 1; }
+.card { position: relative; overflow: hidden; }
+.card::after {
+  content: ""; position: absolute; width: 150%; height: 1px;
+  left: -25%; top: 0;
+  background: linear-gradient(90deg, transparent, rgba(243,223,155,.55), transparent);
+  transform: translateX(-100%); animation: cardGlint 7s ease-in-out infinite;
+  pointer-events: none;
+}
+h1, h2 { letter-spacing: .015em; }
+h1 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.poem { text-align: left; }
+#bond .card { max-width: 760px; margin-inline: auto; }
+#bond .poem { line-height: 2.05; }
+#letter .card { max-width: 790px; }
+#letter .poem { line-height: 2.02; }
+#final .content { max-width: 900px; }
+#final .content > p:first-of-type { line-height: 2.05; }
+.nav {
+  display: flex; justify-content: center; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+button:focus-visible, .upload-label:focus-visible {
+  outline: 2px solid var(--gold-soft); outline-offset: 4px;
+}
+button:active { transform: scale(.96); }
+#page-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  z-index: 10001; background: linear-gradient(90deg, #9b7edd, #d4af37, #f3df9b);
+  box-shadow: 0 0 12px rgba(212,175,55,.7);
+  transition: width .12s linear;
+}
+#page-dots {
+  position: fixed; left: 18px; top: 50%; transform: translateY(-50%);
+  z-index: 12; display: flex; flex-direction: column; gap: 11px;
+}
+#page-dots button {
+  width: 8px; height: 8px; min-width: 8px; padding: 0; margin: 0;
+  border-radius: 50%; background: rgba(200,180,239,.42);
+  border: 1px solid rgba(243,223,155,.45); box-shadow: none;
+  transition: transform .3s, background .3s, box-shadow .3s;
+}
+#page-dots button.current {
+  background: var(--gold-soft); transform: scale(1.65);
+  box-shadow: 0 0 12px rgba(212,175,55,.8);
+}
+#surprise-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+  z-index: 10002; opacity: 0; pointer-events: none;
+  padding: 11px 18px; border-radius: 30px;
+  color: #f3df9b; background: rgba(14,10,20,.92);
+  border: 1px solid rgba(212,175,55,.55);
+  box-shadow: 0 8px 35px rgba(0,0,0,.35);
+  transition: opacity .45s, transform .45s;
+  font-size: 12px; letter-spacing: .08em;
+}
+#surprise-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.sparkle {
+  position: fixed; z-index: 10000; pointer-events: none;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #f3df9b; box-shadow: 0 0 12px 3px rgba(243,223,155,.7);
+  animation: sparkleFly .8s ease-out forwards;
+}
+.floaty {
+  position: fixed; z-index: 0; pointer-events: none;
+  opacity: .55; font-size: 17px; animation: floatUp linear forwards;
+}
+#final .heart { font-size: clamp(2rem, 5vw, 3rem); }
+#countdown .time-box { transform-style: preserve-3d; }
+#countdown .time-box strong { transition: transform .25s, opacity .25s; }
+#countdown .time-box.tick strong { transform: translateY(-4px); opacity: .55; }
+#musicButton { backdrop-filter: blur(12px); }
+#lightbox { backdrop-filter: blur(14px); }
+#lightbox img { box-shadow: 0 0 55px rgba(212,175,55,.18); }
+.album-item:hover { box-shadow: 0 18px 38px rgba(0,0,0,.45), 0 0 18px rgba(212,175,55,.12); }
+footer { letter-spacing: .04em; }
+@keyframes screenReveal {
+  0% { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(8px); }
+  65% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes screenLeave {
+  to { opacity: 0; transform: translateY(-12px) scale(.99); filter: blur(3px); }
+}
+@keyframes orbFloat {
+  from { transform: translate3d(-20px,-15px,0) scale(.9); }
+  to { transform: translate3d(35px,30px,0) scale(1.15); }
+}
+@keyframes borderOrbit { to { --turn: 360deg; } }
+@keyframes cardGlint {
+  0%, 65% { transform: translateX(-100%); }
+  85%, 100% { transform: translateX(100%); }
+}
+@keyframes sparkleFly {
+  from { opacity: 1; transform: translate(0,0) scale(1); }
+  to { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(.1); }
+}
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(20px) rotate(-15deg) scale(.7); }
+  15% { opacity: .6; }
+  to { opacity: 0; transform: translateY(-110vh) rotate(35deg) scale(1.3); }
+}
+@media (max-width: 600px) {
+  #page-dots { left: 7px; gap: 9px; }
+  #page-dots button { width: 6px; height: 6px; min-width: 6px; }
+  .screen { padding: 56px 16px; }
+  .content { padding: 22px 13px; }
+  .hero { padding: 34px 17px; }
+  #bond .poem, #letter .poem { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ambient-layer *, .hero::before, .card::after { animation: none !important; }
+}
+
+</style>
+</head>
+
+<body>
+<div id="page-progress" aria-hidden="true"></div>
+<div id="ambient-layer" aria-hidden="true"><i class="orb"></i><i class="orb"></i><i class="orb"></i></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<nav id="page-dots" aria-label="Page navigation">
+  <button class="current" aria-label="Welcome" onclick="showScreen('welcome')"></button>
+  <button aria-label="Countdown" onclick="showScreen('countdown')"></button>
+  <button aria-label="Promises" onclick="showScreen('bond')"></button>
+  <button aria-label="Song" onclick="showScreen('song')"></button>
+  <button aria-label="Letter" onclick="showScreen('letter')"></button>
+  <button aria-label="Final" onclick="showScreen('final')"></button>
+</nav>
+<div id="surprise-toast" aria-live="polite"></div>
+<canvas id="fireworksCanvas"></canvas>
+
+<button class="music-control" onclick="toggleTrailer()" id="musicButton">
+  ♫ Play trailer
+</button>
+
+<!-- WELCOME PAGE -->
+<section class="screen active" id="welcome">
+  <div class="content hero">
+    <div class="small">A little surprise for someone special</div>
+    <div class="heart">🌷</div>
+    <h1>Hey, Hariniiii Akkkaaa!</h1>
+    <p>
+      Akkkaaaaa!!🫣🤭
+
+Something special is waiting for you pahhh!!🎁
+
+This time I don't wanna wish you just like everyone else. I have planned something different for youuu!!😁
+
+There are some things I wanna tell you, some wishes I wanna make, some feelings I wanna express and some promises I wanna ask from you.
+
+I've divided everything into different parts, so please read everything properly pahh!!😭🤍
+
+And one thing... your 2K27 gift is already here. Guess whooo??😁
+
+WAIT FOR IT PRINCESSSS!!👑🫶🏼
+    </p>
+    <p>Some surprises are better when they arrive slowly...</p>
+    <button onclick="enterExperience()">Open your little surprise ♡</button>
+    <footer>Made with lots of memories and affection.</footer>
+  </div>
+</section>
+
+<!-- COUNTDOWN PAGE -->
+<section class="screen" id="countdown">
+  <div class="content">
+    <div class="small">The next chapter begins in</div>
+    <h2>Until 2027 ✨</h2>
+    <p>A new year. New memories. The same special bond.</p>
+
+    <div class="timer">
+      <div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
+      <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+      <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+      <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Something is waiting for you...</h3>
+      <p>Until then, let the little trailer play and enjoy the memories.</p>
+      <button id="continueButton" onclick="showScreen('bond')" disabled>
+        The surprise is waiting...
+      </button>
+    </div>
+    <p class="small">01 • 01 • 2027</p>
+  </div>
+</section>
+
+<!-- BOND PAGE -->
+<section class="screen" id="bond">
+  <div class="content">
+    <div class="small">A FEW PROMISES FROM YOU</div>
+    <h2>Promise me, Akka. 🥹🫀</h2>
+    <div class="card">
+      <p class="poem">
+There are a few things I wanna ask you for this year.
+
+Not big things, not impossible things.
+
+Just little promises that would mean a lot to me.
+
+Promise me that...
+
+1.You'll always try to be happy.
+
+2.Sad ana, you'll share it with me.
+
+3.You won't face every problem alone.
+
+4.Thaniya iruntha, you'll come and talk to me.
+
+5.Lonely ah feel ana, you can run to me.
+
+6.Bayama iruntha, you'll tell me.
+
+7.Uncomfortable ah iruntha, you won't hesitate to speak up.
+
+8.Safe ah illana, you'll immediately seek help.
+
+9.Enna nadanthaalum, thambi ta odi vanthu pesuva.
+
+10 Others pesuratha one ear la vangi innoru ear la vituruva, unless it's genuine advice.
+
+11.Overthink panni un happiness ah spoil panna maata.
+
+12.Down ana, thambi ta vanthuruva.
+
+13.Un safety la romba concerned ah iruppa.
+
+14.Namma bond ah easy ah give up panna maata.
+
+15.Thambi kuda indha bond ah maintain pannuva.
+
+16.Thambi kuda neraiya time spend panni memories create pannuva.
+
+17.Un life la irukkura other genuine relationships kum importance kuduppa.
+
+18.Enna mudinja alavukku happy ah vachupa.
+
+19.Thambi ah un life la special ah consider pannuva.
+
+20.Namma bond always special ah maintain pannuva.
+
+And one last thing...
+
+I don't expect you to promise all these just for the sake of saying yes.
+
+I genuinely want you to mean them.
+
+I want you to be happy, safe, confident and comfortable being yourself.
+
+And whenever life gets difficult, remember that you have a thambi who genuinely cares about you.
+
+Ethula ipove promise me that you will nu...
+
+
+      </p>
+    </div>
+    <p>ENMELE PROMISE PANNU PAHHH!! 🥹🤍
+
+Innum vera neraiya irukku. Innum neraiya promises kekkanum.
+
+But athalam later...
+
+For now, these 20 are enough.😁
+
+Your Thambi, Always. 🫀</p>
+<div class="nav">
+  <button onclick="showScreen('countdown')">Back</button>
+  <button onclick="showScreen('song')">A song for you →</button>
+</div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- SONG PAGE -->
+<section class="screen" id="song">
+  <div class="content">
+    <div class="small">A little piece of my heart</div>
+    <h2>A Song For You 🎶</h2>
+
+    <div class="card">
+      <h3>The trailer</h3>
+      <p>A small preview of something made especially for you.</p>
+      <button onclick="toggleTrailer()">Play / Pause trailer</button>
+    </div>
+
+    <div class="card" id="fullSongArea">
+      <h3>And now... the full song</h3>
+      <p id="songLockMessage">
+        The full song is waiting for 1 January 2027. 💗
+      </p>
+
+      <audio id="fullSong" controls preload="none"
+        style="width:100%; display:none;">
+        <source src="music/song.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+    </div>
+
+    <div class="nav">
+      <button onclick="showScreen('letter')">A little letter →</button>
+    </div>
+    <button onclick="showScreen('bond')">Back</button>
+  </div>
+</section>
+
+<!-- LETTER PAGE -->
+<section class="screen" id="letter">
+  <div class="content">
+    <div class="small">Not just a label. Not just a friendship. A bond I wish to keep for a lifetime.</div>
+    <h2>To my Harini Akka... 🫀</h2>
+    <div class="card">
+      <p class="poem">
+Dear Akkaaaa,
+
+Happyyyy New Yearrrrr pahhh!!🥹❤️‍🩹
+I don't know how to begin this letter because honestly, there are some feelings that are difficult to put into words.
+But today, at the beginning of another year, I wanted to write something that you could read slowly and understand how important you are to me.
+You know what?
+Sometimes I wonder how a person who isn't related to us by blood can become such an important part of our lives.
+No blood relation, no childhood together, no family connection from birth... yet somehow, you became my akka.
+And I'm genuinely grateful for that.
+Some bonds are not decided by birth. They are built through moments, trust, care, silly conversations and countless memories.
+That's what our bond means to me.
+You're the person I can call akka, thangachi, broo, princess, kelavi, thai kelavi, aachi and a hundred other names.😭
+From random conversations to unnecessary teasing, from silly arguments to serious talks, from laughing over absolutely nothing to discussing things that actually matter...
+I want to remember all of it.
+Pahh, I don't know whether you realise how much your presence means to me.
+Sometimes even a random message from you can make an ordinary day interesting. Sometimes the most meaningless conversations become the memories I want to keep.
+I don't need every conversation to be special. I just want those ordinary moments to continue.
+And listen...
+I know neither of us is perfect. We'll have misunderstandings. We'll disagree. We'll irritate each other. Sometimes we might even get angry over the smallest things.
+But I hope we never let temporary situations destroy something meaningful.
+I don't want a bond where we have to pretend to be perfect.
+I want a bond where we can be ourselves.
+Where we can laugh without thinking, speak honestly, apologise when we're wrong, understand each other and grow together.
+I DON'T WANT THIS TO BE JUST A 2026 STORY. I WANT IT TO BE A LIFETIME OF CHAPTERS.
+As we enter 2027, I have so many wishes for you.
+I want you to achieve everything you've been working towards.
+I want you to experience opportunities you never imagined.
+I want you to become confident, independent and successful.
+I want you to meet genuine people, experience beautiful moments and discover how much you're capable of.
+And whenever things don't go according to plan, I hope you remember that one difficult chapter doesn't define your entire story.
+You deserve happiness, respect, safety, peace and all the good things life has to offer.
+And pahh, one more thing...
+Please never feel that you have to hide your sadness just to appear strong.
+You can be happy, you can be confused, you can have difficult days, you can need space and you can ask for help.
+You don't have to be okay all the time.
+I may not have the perfect words for every situation, but I'll always try to listen and support you whenever I can.
+Now coming to us...
+I genuinely want more of this akka-thambi madness.
+More random calls.
+More silly fights.
+More nicknames.
+More teasing.
+More celebrations.
+More photographs.
+More memories.
+More achievements to celebrate.
+More years of wishing each other.
+And someday, when we read our old messages, I want us to laugh at how childish and dramatic we were.😭🤭
+I want us to look back and realise that we didn't allow distance, changing circumstances or busy schedules to make us forget the importance of this bond.
+I cannot predict what the future holds.
+But I can tell you what I wish for:
+I WISH HARINI AKKA REMAINS A PART OF MY STORY, AND I REMAIN A PART OF HERS.
+Not because either of us has to, but because we genuinely want to.
+Thank you for being my akka.
+Thank you for being my bestest friend.
+Thank you for all the little moments that might seem ordinary to you but mean something to me.
+And thank you for being YOU.
+I don't know how many times I'll say this in 2027, but I'll say it once more today...
+YOU ARE IMPORTANT, AKKAAA. ❤️‍🩹
+May 2027 be kind to you.
+May your dreams come closer.
+May your smile never lose its reason.
+May you always have the courage to choose what's right for you.
+And may we create memories that we'll cherish for years.
+One thing I want you to remember:
+We may not share the same blood, but we can still share countless memories, happiness, support and a beautiful family-like bond.
+Different names.
+Different roles.
+One special bond.
+AKKA. THAMBI. ALWAYS.🫀
+With lots of love, care, respect and unlimited irritation,
+
+Your Thambi,
+Shariq. 🤍
+
+Here's to 2027, Akka. And hopefully, to all the years that follow.🧿🪬🫶🏼
+      </p>
+    </div>
+    <div class="nav"><button onclick="showScreen('song')">Back</button><button onclick="showScreen('final')">One last thing →</button></div>
+  </div>
+</section>
+
+<!-- FINAL PAGE -->
+<section class="screen" id="final">
+  <div class="content hero">
+    <div class="heart">🎀 ✨ 💗</div>
+    <div class="small">A new chapter begins</div>
+    <h1>Happy New Year 2027!</h1>
+    <p>AKKKKAAAA WISHING YOUHHH A VERY VERY VERY VERY HAPPYYYY NEWWW YEAR AKKKAAAA!!🧿🪬🫶🏼
+
+LET UR 2K27 START WITH THE BEST GIFT!!🎁
+
+ITS MEEEEEE!!😁
+
+Proudly get it and start your yearrr!!🤭
+
+Let this year be your BESTESTTTT YEAR PAHHH!!🥹
+
+Full of successes, happiness, joy, enjoyment, celebrations and achievements!!📈🔥
+
+Let this year fulfil your dreams, bring you peace, make you proud of yourself and give you countless reasons to smile!!❤️‍🩹
+
+And yessss...
+
+I wanted to be one of the first people to wish you this yearrr!!🫣🤭
+
+Happy New Year akka!!❤️‍🩹
+Happy New Year bestesttt frnd ehh!!🩵
+Happy New Year princess!!👑🫀
+Happy New Year broo!!🫶🏼🤍
+Happy New Year Thangachiiii!!🧡
+Happy New Year ohh!!🤭
+Happy New Year kelavi!!😅
+Happy New Year thai kelavi!!😹🤍
+Happy New Year aachi!!🫣
+Happy New Year gem!!💎🫶🏼
+Happy New Year world!!🌍
+Happy New Year VHG!!🫀
+
+ONCE AGAINNNN HAPPYYYY NEW YEARRRR AKKKAAAA OWWW!!!🫶🏼🤍
+
+Santhosama eru pahhh!!🥹
+
+I genuinely wish this year gives you everything you've been waiting for.
+
+Let's make more memories, laugh over silly things, fight over nonsense, support each other and make 2K27 a year worth remembering!!</p>
+    <h2>LOVE YOUUU AKKKAAAA!!🫀</h2>
+    <p>With lots of love and good wishes. 🌷</p>
+    <button onclick="showScreen('welcome')">Visit again ↺</button>
+  </div>
+</section>
+
+<!-- ADMIN ACCESS -->
+<button class="admin-link" onclick="adminAccess()">Admin Shariq</button>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightboxImage" alt="Enlarged memory">
+</div>
+
+<!-- BACKGROUND TRAILER -->
+<audio id="trailer" loop>
+  <source src="music/trailer.mp3" type="audio/mpeg">
+</audio>
+<script>
+const newYear = new Date("2027-01-01T00:00:00+05:30").getTime();
+let adminPreview = false;
+
+function showScreen(id) {
+  const target = document.getElementById(id);
+  if (!target) {
+    console.log("Page not found:", id);
+    return;
+  }
+
+  const current = document.querySelector(".screen.active");
+  if (current === target) return;
+
+  if (current) {
+    current.classList.add("leaving");
+    setTimeout(() => current.classList.remove("active", "leaving"), 240);
+  }
+
+  target.classList.remove("leaving");
+  target.classList.add("active");
+  document.querySelectorAll("#page-dots button").forEach((dot, index) => {
+    dot.classList.toggle("current", index === ["welcome","countdown","bond","song","letter","final"].indexOf(id));
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  updateSongAccess();
+  sparkleBurst(window.innerWidth / 2, Math.min(window.innerHeight * .28, 220), 14);
+}
+
+function enterExperience() {
+  showScreen("countdown");
+
+  const trailer = document.getElementById("trailer");
+
+  if (trailer && trailer.paused) {
+    trailer.volume = 0.7;
+    trailer.play().catch(() => {});
+  }
+}
+
+function toggleTrailer() {
+  const trailer = document.getElementById("trailer");
+
+  if (!trailer) return;
+
+  if (trailer.paused) {
+    trailer.volume = 0.7;
+    trailer.play().catch(() => {
+      alert("Trailer could not play. Check music/trailer.mp3.");
+    });
+  } else {
+    trailer.pause();
+  }
+
+  updateMusicButton();
+}
+
+function updateMusicButton() {
+  const trailer = document.getElementById("trailer");
+  const button = document.getElementById("musicButton");
+
+  if (trailer && button) {
+    button.textContent = trailer.paused
+      ? "♫ Play trailer"
+      : "Ⅱ Pause trailer";
+  }
+}
+
+function updateCountdown() {
+  const remaining = Math.max(0, newYear - Date.now());
+
+  const values = {
+    days: Math.floor(remaining / 86400000),
+    hours: Math.floor((remaining % 86400000) / 3600000),
+    minutes: Math.floor((remaining % 3600000) / 60000),
+    seconds: Math.floor((remaining % 60000) / 1000)
+  };
+
+  Object.keys(values).forEach(id => {
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.textContent = String(values[id]).padStart(2, "0");
+    }
+  });
+
+  if (remaining === 0) {
+    const button = document.getElementById("continueButton");
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Enter your surprise ♡";
+    }
+
+    if (!window.newYearCelebrated) {
+      window.newYearCelebrated = true;
+      startCelebration();
+    }
+  }
+
+  updateSongAccess();
+}
+
+function adminAccess() {
+  const pin = prompt("Enter admin PIN:");
+
+  if (pin === null) return;
+
+  if (pin === "25172010") {
+  adminPreview = true;
+  updateSongAccess();
+
+  const button = document.getElementById("continueButton");
+    if (button) button.disabled = false;
+
+    showScreen("bond");
+  } else {
+    alert("Incorrect PIN.");
+  }
+}
+
+function updateSongAccess() {
+  const unlocked = Date.now() >= newYear || adminPreview;
+  const audio = document.getElementById("fullSong");
+  const message = document.getElementById("songLockMessage");
+
+  if (!audio || !message) return;
+
+  audio.style.display = unlocked ? "block" : "none";
+
+  message.textContent = unlocked
+    ? "The wait is over. This one's for you. 💗"
+    : "The full song is waiting for 1 January 2027. 💗";
+}
+
+const trailer = document.getElementById("trailer");
+
+if (trailer) {
+  trailer.addEventListener("play", updateMusicButton);
+  trailer.addEventListener("pause", updateMusicButton);
+
+  trailer.volume = 0.7;
+
+  trailer.play().catch(() => {
+    console.log("Browser blocked autoplay.");
+  });
+}
+
+
+let celebrationStarted = false;
+
+window.startCelebration = function() {
+  if (celebrationStarted) return;
+
+  celebrationStarted = true;
+  document.body.classList.add("celebration");
+
+  const canvas = document.getElementById("fireworksCanvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function burst(x, y) {
+    const colors = [
+      "#D4AF37", "#F5E6B8",
+      "#9B7EDD", "#C8A2FF", "#FFFFFF"
+    ];
+
+    for (let i = 0; i < 80; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 6 + 2;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: colors[
+          Math.floor(Math.random() * colors.length)
+        ],
+        life: 1
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.04;
+      p.life -= 0.015;
+
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    particles = particles.filter(p => p.life > 0);
+
+    if (celebrationStarted) {
+      requestAnimationFrame(animate);
+    }
+  }
+
+  const fireworks = setInterval(() => {
+    burst(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * 0.75
+    );
+  }, 350);
+
+  animate();
+
+    setTimeout(() => {
+    clearInterval(fireworks);
+    celebrationStarted = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }, 8000);
+};
+updateCountdown();
+updateMusicButton();
+setInterval(updateCountdown, 1000);
+console.log("Celebration function:", typeof startCelebration);
+
+
+/* ── LITTLE INTERACTIVE SURPRISES ─────────────────────────── */
+const progressBar = document.getElementById("page-progress");
+function updatePageProgress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+}
+window.addEventListener("scroll", updatePageProgress, { passive: true });
+window.addEventListener("resize", updatePageProgress);
+updatePageProgress();
+
+function sparkleBurst(x, y, amount = 10) {
+  for (let i = 0; i < amount; i++) {
+    const dot = document.createElement("span");
+    dot.className = "sparkle";
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+    dot.style.setProperty("--dx", (Math.random() * 150 - 75) + "px");
+    dot.style.setProperty("--dy", (Math.random() * 150 - 75) + "px");
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 900);
+  }
+}
+document.addEventListener("click", event => {
+  if (event.target.closest("button, .upload-label")) {
+    sparkleBurst(event.clientX || innerWidth / 2, event.clientY || innerHeight / 2, 7);
+  }
+});
+
+const toastMessages = ["A little sparkle for you ✨", "Made with care 🤍", "One memory at a time 🌷"];
+let toastIndex = 0;
+function showTinyToast() {
+  const toast = document.getElementById("surprise-toast");
+  toast.textContent = toastMessages[toastIndex++ % toastMessages.length];
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1900);
+}
+setTimeout(showTinyToast, 4200);
+
+function createFloaty() {
+  const item = document.createElement("span");
+  item.className = "floaty";
+  item.textContent = ["✦", "✧", "♡", "✨", "🌷"][Math.floor(Math.random() * 5)];
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.bottom = "-30px";
+  item.style.animationDuration = (9 + Math.random() * 9) + "s";
+  item.style.fontSize = (12 + Math.random() * 13) + "px";
+  document.body.appendChild(item);
+  setTimeout(() => item.remove(), 19000);
+}
+setInterval(createFloaty, 1250);
+
+/* Slow-moving starfield, kept lightweight for phones. */
+const starCanvas = document.getElementById("starfield");
+const starCtx = starCanvas.getContext("2d");
+let stars = [];
+function sizeStarfield() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  starCanvas.width = innerWidth * dpr;
+  starCanvas.height = innerHeight * dpr;
+  starCanvas.style.width = innerWidth + "px";
+  starCanvas.style.height = innerHeight + "px";
+  starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stars = Array.from({ length: Math.min(105, Math.floor(innerWidth / 7)) }, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: Math.random() * 1.5 + .35, a: Math.random() * .55 + .18,
+    speed: Math.random() * .22 + .04, phase: Math.random() * 6
+  }));
+}
+function drawStarfield() {
+  starCtx.clearRect(0, 0, innerWidth, innerHeight);
+  const t = Date.now() / 1000;
+  for (const s of stars) {
+    const alpha = s.a * (.65 + Math.sin(t * s.speed * 3 + s.phase) * .35);
+    starCtx.beginPath();
+    starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    starCtx.fillStyle = `rgba(243,223,155,${alpha})`;
+    starCtx.fill();
+  }
+  requestAnimationFrame(drawStarfield);
+}
+sizeStarfield();
+window.addEventListener("resize", sizeStarfield);
+drawStarfield();
+
+/* Tiny number flip effect when the countdown changes. */
+const previousCountdown = {};
+["days", "hours", "minutes", "seconds"].forEach(id => {
+  const node = document.getElementById(id);
+  if (!node) return;
+  const observer = new MutationObserver(() => {
+    if (previousCountdown[id] !== node.textContent) {
+      node.parentElement.classList.add("tick");
+      setTimeout(() => node.parentElement.classList.remove("tick"), 220);
+      previousCountdown[id] = node.textContent;
+    }
+  });
+  observer.observe(node, { childList: true, characterData: true, subtree: true });
+});
+
+/* Gentle keyboard navigation between chapters. */
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const ids = ["welcome", "countdown", "bond", "song", "letter", "final"];
+  const active = document.querySelector(".screen.active");
+  const index = ids.indexOf(active?.id);
+  if (event.key === "ArrowRight" && index < ids.length - 1) showScreen(ids[index + 1]);
+  if (event.key === "ArrowLeft" && index > 0) showScreen(ids[index - 1]);
+});
+
+</script>
+
+</body>
+</html>
+
