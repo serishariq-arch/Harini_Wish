@@ -1388,14 +1388,7 @@ const previousCountdown = {};
 });
 
 /* Gentle keyboard navigation between chapters. */
-document.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  const ids = ["welcome", "countdown", "bond", "song", "letter", "final"];
-  const active = document.querySelector(".screen.active");
-  const index = ids.indexOf(active?.id);
-  if (event.key === "ArrowRight" && index < ids.length - 1) showScreen(ids[index + 1]);
-  if (event.key === "ArrowLeft" && index > 0) showScreen(ids[index - 1]);
-});
+
 
 </script>
 
