@@ -704,8 +704,7 @@ footer { letter-spacing: .04em; }
   to { opacity: 0; transform: translateY(-110vh) rotate(35deg) scale(1.3); }
 }
 @media (max-width: 600px) {
-  #page-dots { left: 7px; gap: 9px; }
-  #page-dots button { width: 6px; height: 6px; min-width: 6px; }
+ 
   .screen { padding: 56px 16px; }
   .content { padding: 22px 13px; }
   .hero { padding: 34px 17px; }
@@ -722,14 +721,7 @@ footer { letter-spacing: .04em; }
 <div id="page-progress" aria-hidden="true"></div>
 <div id="ambient-layer" aria-hidden="true"><i class="orb"></i><i class="orb"></i><i class="orb"></i></div>
 <canvas id="starfield" aria-hidden="true"></canvas>
-<nav id="page-dots" aria-label="Page navigation">
-  <button class="current" aria-label="Welcome" onclick="showScreen('welcome')"></button>
-  <button aria-label="Countdown" onclick="showScreen('countdown')"></button>
-  <button aria-label="Promises" onclick="showScreen('bond')"></button>
-  <button aria-label="Song" onclick="showScreen('song')"></button>
-  <button aria-label="Letter" onclick="showScreen('letter')"></button>
-  <button aria-label="Final" onclick="showScreen('final')"></button>
-</nav>
+
 <div id="surprise-toast" aria-live="polite"></div>
 <canvas id="fireworksCanvas"></canvas>
 
