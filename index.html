@@ -172,14 +172,15 @@ input[type="file"] {
 }
 
 .admin-link {
-  position: fixed;
+  position: fixed !important;
   bottom: 12px;
   right: 12px;
-  font-size: 11px;
-  opacity: .8;
-  z-index: 10000;
-  pointer-events: auto;
+  font-size: 12px;
+  opacity: 1;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
   cursor: pointer;
+  display: block;
 }
 
 #lightbox {
@@ -715,6 +716,304 @@ footer { letter-spacing: .04em; }
   #ambient-layer *, .hero::before, .card::after { animation: none !important; }
 }
 
+
+
+/* ── 24 HOURS, 24 MEMORIES ───────────────────────────── */
+
+#memoryGate, #memoryRoom { display:none; }
+#memoryGate.active, #memoryRoom.active { display:flex; }
+
+.memory-screen {
+  --chapter-bg1:#302044;
+  --chapter-bg2:#120d1b;
+  --chapter-accent:#e8cd7b;
+  --chapter-soft:#c8b4ef;
+  background:
+    radial-gradient(ellipse at 15% 10%,color-mix(in srgb,var(--chapter-soft) 25%,transparent),transparent 38%),
+    radial-gradient(ellipse at 85% 85%,color-mix(in srgb,var(--chapter-accent) 18%,transparent),transparent 40%),
+    linear-gradient(145deg,var(--chapter-bg1),var(--chapter-bg2) 65%,#050408);
+  color:#f8f4ff;
+  transition:background 1s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.memory-screen .content {
+  width:min(980px,100%);
+  position:relative;
+  z-index:2;
+}
+
+.memory-screen::before,
+.memory-screen::after {
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  filter:blur(75px);
+  opacity:.17;
+  pointer-events:none;
+  animation:memoryFloat 12s ease-in-out infinite alternate;
+  background:var(--chapter-accent);
+}
+
+.memory-screen::before { top:-100px; left:-100px; }
+.memory-screen::after {
+  right:-100px;
+  bottom:-100px;
+  background:var(--chapter-soft);
+  animation-delay:-5s;
+}
+
+@keyframes memoryFloat {
+  from {transform:translate(0,0) scale(.85)}
+  to {transform:translate(65px,45px) scale(1.25)}
+}
+
+.memory-kicker {
+  color:var(--chapter-soft);
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  font-size:11px;
+}
+
+.memory-panel {
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(0,0,0,.35));
+  border:1px solid color-mix(in srgb,var(--chapter-accent) 55%,transparent);
+  border-radius:26px;
+  padding:clamp(22px,4vw,42px);
+  box-shadow:0 18px 55px #0008,0 0 30px color-mix(in srgb,var(--chapter-accent) 12%,transparent);
+  backdrop-filter:blur(15px);
+}
+
+.memory-input {
+  width:min(280px,90%);
+  padding:15px 18px;
+  border-radius:30px;
+  border:1px solid var(--chapter-soft);
+  background:#100d18;
+  color:#fff;
+  text-align:center;
+  font-size:18px;
+  letter-spacing:.35em;
+  outline:none;
+}
+
+.memory-input:focus {
+  box-shadow:0 0 25px var(--chapter-soft);
+}
+
+.memory-clock {
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(2.3rem,8vw,5rem);
+  letter-spacing:.06em;
+  color:var(--chapter-accent);
+  text-shadow:0 0 25px color-mix(in srgb,var(--chapter-accent) 55%,transparent);
+  margin:14px 0;
+  font-variant-numeric:tabular-nums;
+  animation:clockPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes clockPulse {
+  50% {text-shadow:0 0 40px var(--chapter-accent); transform:scale(1.025)}
+}
+
+.memory-progress {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:9px;
+  margin:25px 0;
+}
+
+.memory-dot {
+  min-height:48px;
+  border:1px solid #4a3b5c;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  color:#766a84;
+  background:#100d18;
+  font-size:13px;
+  transition:all .3s ease;
+}
+
+.memory-dot.unlocked {
+  color:var(--chapter-accent);
+  border-color:var(--chapter-accent);
+  background:linear-gradient(145deg,#332642,#17111f);
+  cursor:pointer;
+  box-shadow:0 0 14px color-mix(in srgb,var(--chapter-accent) 25%,transparent);
+}
+
+.memory-dot.unlocked:hover {
+  transform:translateY(-5px) scale(1.05);
+}
+
+.memory-dot.current {
+  outline:2px solid var(--chapter-soft);
+  outline-offset:3px;
+  animation:currentGlow 2s infinite alternate;
+}
+
+@keyframes currentGlow {
+  to {box-shadow:0 0 24px var(--chapter-soft)}
+}
+
+.memory-dot.locked { opacity:.42; }
+
+.memory-next {
+  color:var(--chapter-soft);
+  font-size:13px;
+  letter-spacing:.08em;
+}
+
+.memory-message {
+  text-align:left;
+  white-space:normal;
+  line-height:2;
+  font-size:clamp(.98rem,2vw,1.08rem);
+}
+
+.memory-message p {
+  opacity:0;
+  animation:memoryLine .8s ease forwards;
+  margin:0 0 1.15em;
+}
+
+.memory-message p:last-child { margin-bottom:0; }
+
+@keyframes memoryLine {
+  from {opacity:0;transform:translateY(16px);filter:blur(4px)}
+  to {opacity:1;transform:none;filter:blur(0)}
+}
+
+.memory-card {
+  position:relative;
+  overflow:hidden;
+  animation:cardAppear .8s ease both;
+}
+
+@keyframes cardAppear {
+  from {opacity:0;transform:translateY(25px) scale(.97)}
+  to {opacity:1;transform:none}
+}
+
+.memory-card::before {
+  content:"✦  ✧  ·  ✦  ·  ✧";
+  position:absolute;
+  top:12px;
+  right:18px;
+  color:var(--chapter-accent);
+  opacity:.5;
+  letter-spacing:.5em;
+  pointer-events:none;
+}
+
+.memory-chapter-title {
+  color:var(--chapter-accent);
+  margin:10px 0 22px;
+  text-shadow:0 0 20px color-mix(in srgb,var(--chapter-accent) 30%,transparent);
+}
+
+.memory-theme {
+  color:var(--chapter-soft);
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.memory-nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:24px;
+}
+
+.memory-final {
+  color:var(--chapter-accent);
+  text-shadow:0 0 22px var(--chapter-accent);
+  animation:finalGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes finalGlow {
+  to {text-shadow:0 0 40px var(--chapter-accent)}
+}
+
+.memory-error {
+  min-height:22px;
+  color:#f2a9c8;
+  font-size:13px;
+}
+
+/* INDIVIDUAL HOURLY THEMES */
+
+#memoryRoom[data-chapter="1"]  {--chapter-bg1:#382044;--chapter-bg2:#100714;--chapter-accent:#e8c879;--chapter-soft:#c8b4ef}
+#memoryRoom[data-chapter="2"]  {--chapter-bg1:#35304f;--chapter-bg2:#11101e;--chapter-accent:#d9d5f2;--chapter-soft:#b99ae8}
+#memoryRoom[data-chapter="3"]  {--chapter-bg1:#501c55;--chapter-bg2:#180b24;--chapter-accent:#f2a4d8;--chapter-soft:#c59aff}
+#memoryRoom[data-chapter="4"]  {--chapter-bg1:#24445b;--chapter-bg2:#101b2a;--chapter-accent:#f0dfc5;--chapter-soft:#a9cce8}
+#memoryRoom[data-chapter="5"]  {--chapter-bg1:#164b4b;--chapter-bg2:#071c20;--chapter-accent:#a9e0cf;--chapter-soft:#8fc8c0}
+#memoryRoom[data-chapter="6"]  {--chapter-bg1:#69451c;--chapter-bg2:#20170c;--chapter-accent:#f2c46d;--chapter-soft:#e6eee0}
+#memoryRoom[data-chapter="7"]  {--chapter-bg1:#263b5d;--chapter-bg2:#101727;--chapter-accent:#dba6bd;--chapter-soft:#a9c6e8}
+#memoryRoom[data-chapter="8"]  {--chapter-bg1:#572331;--chapter-bg2:#1b0c15;--chapter-accent:#e5c477;--chapter-soft:#b86c80}
+#memoryRoom[data-chapter="9"]  {--chapter-bg1:#593448;--chapter-bg2:#20101d;--chapter-accent:#e2a9bf;--chapter-soft:#c5a1bd}
+#memoryRoom[data-chapter="10"] {--chapter-bg1:#1d2c46;--chapter-bg2:#080e1a;--chapter-accent:#c8d3e5;--chapter-soft:#7187a8}
+#memoryRoom[data-chapter="11"] {--chapter-bg1:#40566a;--chapter-bg2:#17202d;--chapter-accent:#d7e5ef;--chapter-soft:#b7a8d6}
+#memoryRoom[data-chapter="12"] {--chapter-bg1:#673d42;--chapter-bg2:#26151b;--chapter-accent:#f0b99f;--chapter-soft:#dba4b0}
+#memoryRoom[data-chapter="13"] {--chapter-bg1:#354d39;--chapter-bg2:#101d16;--chapter-accent:#d8e4c9;--chapter-soft:#9dbb9b}
+#memoryRoom[data-chapter="14"] {--chapter-bg1:#70432b;--chapter-bg2:#25160e;--chapter-accent:#ffd27a;--chapter-soft:#f19b82}
+#memoryRoom[data-chapter="15"] {--chapter-bg1:#203f70;--chapter-bg2:#0a1428;--chapter-accent:#b8d8ff;--chapter-soft:#789ed8}
+#memoryRoom[data-chapter="16"] {--chapter-bg1:#34303c;--chapter-bg2:#100e14;--chapter-accent:#c6b8d9;--chapter-soft:#777080}
+#memoryRoom[data-chapter="17"] {--chapter-bg1:#542743;--chapter-bg2:#1b0b20;--chapter-accent:#e3a8c2;--chapter-soft:#9e709d}
+#memoryRoom[data-chapter="18"] {--chapter-bg1:#214a35;--chapter-bg2:#091c12;--chapter-accent:#e1d7a6;--chapter-soft:#8db39a}
+#memoryRoom[data-chapter="19"] {--chapter-bg1:#472b70;--chapter-bg2:#160d28;--chapter-accent:#e8cb88;--chapter-soft:#b99ae8}
+#memoryRoom[data-chapter="20"] {--chapter-bg1:#704b29;--chapter-bg2:#24150c;--chapter-accent:#e5bd79;--chapter-soft:#b98a66}
+#memoryRoom[data-chapter="21"] {--chapter-bg1:#123e43;--chapter-bg2:#071719;--chapter-accent:#e8cd7b;--chapter-soft:#79b8b2}
+#memoryRoom[data-chapter="22"] {--chapter-bg1:#30365f;--chapter-bg2:#0e1027;--chapter-accent:#d5d8ef;--chapter-soft:#898bbd}
+#memoryRoom[data-chapter="23"] {--chapter-bg1:#703b34;--chapter-bg2:#210e20;--chapter-accent:#ffc08b;--chapter-soft:#a97b9c}
+#memoryRoom[data-chapter="24"] {--chapter-bg1:#08070d;--chapter-bg2:#21142c;--chapter-accent:#f3df9b;--chapter-soft:#c8b4ef}
+
+/* MOBILE */
+
+@media(max-width:520px) {
+  .memory-progress {grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .memory-dot {min-height:42px}
+  .memory-panel {border-radius:20px}
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  .memory-message p,
+  .memory-clock,
+  .memory-dot.current,
+  .memory-screen::before,
+  .memory-screen::after,
+  .memory-final,
+  .memory-card {
+    opacity:1;
+    animation:none;
+    transform:none;
+    filter:none;
+  }
+  *,*::before,*::after {scroll-behavior:auto!important;transition:none!important}
+}
+/* FIX ADMIN BUTTON CLICK */
+.admin-link {
+  position: fixed !important;
+  z-index: 99999 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* PREVENT BACKGROUND ANIMATIONS FROM BLOCKING CLICKS */
+#ambient-layer,
+#starfield,
+#fireworksCanvas,
+#page-progress {
+  pointer-events: none !important;
+}
 </style>
 </head>
 
@@ -1041,11 +1340,66 @@ Let's make more memories, laugh over silly things, fight over nonsense, support 
     <h2>LOVE YOUUU AKKKAAAA!!🫀</h2>
     <p>With lots of love and good wishes. 🌷</p>
     <button onclick="showScreen('welcome')">Visit again ↺</button>
+    <button onclick="showScreen('memoryGate')">24 Hours, 24 Memories ✦</button>
+  </div>
+</section>
+
+
+<!-- 24 HOURS, 24 MEMORIES: added after the original final wish -->
+<section class="screen memory-screen" id="memoryGate">
+  <div class="content">
+    <div class="memory-kicker">A private little time capsule</div>
+    <div class="heart">✦ ✧ ✦</div>
+    <h1>24 Hours, 24 Memories</h1>
+    <div class="memory-panel">
+      <p>A little journey through our 2026, one message at a time.</p>
+      <p>Before this year begins, I have 24 little chapters for you.<br>
+      Some will make you smile. Some might remind you of things we went through. And some are simply things I never properly said.<br>
+      Happy New Year, Harini Akka. 🤍</p>
+      <p class="memory-kicker">Enter your little key</p>
+      <input class="memory-input" id="memoryPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Four digit entry PIN">
+      <div class="memory-error" id="memoryPinError" aria-live="polite"></div>
+      <button onclick="unlockMemoryGate()">Enter the memories ♡</button>
+    </div>
+    <div class="memory-nav"><button onclick="showScreen('final')">Back to New Year wish</button></div>
+  </div>
+</section>
+
+<section class="screen memory-screen" id="memoryRoom">
+  <div class="content">
+    <div class="memory-kicker">A little journey through our 2026</div>
+    <h1>24 Hours, 24 Memories</h1>
+    <div class="memory-panel">
+      <div class="memory-clock" id="memoryClock">00:00:00</div>
+      <p class="memory-next" id="memoryStatus">Your next memory is waiting...</p>
+      <div class="memory-progress" id="memoryProgress" aria-label="Unlocked memories"></div>
+      <div class="memory-card card" id="memoryCard">
+        <div class="memory-theme" id="memoryTime">12:00 AM</div>
+        <h2 class="memory-chapter-title" id="memoryTitle">A New Year with my favourite akka 🎀</h2>
+        <div class="memory-message" id="memoryMessage"></div>
+      </div>
+      <div class="memory-nav">
+        <button id="memoryPrev" onclick="openMemoryChapter(memoryCurrent-1)">← Previous memory</button>
+        <button id="memoryNext" onclick="openMemoryChapter(memoryCurrent+1)">Next memory →</button>
+      </div>
+      <p class="memory-kicker" id="memoryFooter">Every hour. Every memory.</p>
+    </div>
+    <div class="memory-panel memory-final" id="memoryClosing" style="display:none;margin-top:20px;">
+      <div class="memory-kicker">24 / 24</div>
+      <h2>Every hour. Every memory.</h2>
+      <p>A year of laughter, little moments, misunderstandings, lessons, and memories.</p>
+      <h2>Happy New Year, Harini Akka 🤍</h2>
+      <p>From your thambi, Shariq.</p>
+      <div class="heart">✦ ✧ ✦</div>
+    </div>
+    <div class="memory-nav"><button onclick="showScreen('final')">Return to New Year wish</button></div>
   </div>
 </section>
 
 <!-- ADMIN ACCESS -->
-<button class="admin-link" onclick="adminAccess()">Admin Shariq</button>
+<a href="#" class="admin-link" onclick="adminAccess(); return false;">
+  Admin
+</a>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" onclick="this.style.display='none'">
@@ -1286,6 +1640,341 @@ updateCountdown();
 updateMusicButton();
 setInterval(updateCountdown, 1000);
 console.log("Celebration function:", typeof startCelebration);
+
+/* ── 24 HOURLY MEMORIES ──────────────────────────────────── */
+const memoryStart = new Date("2027-01-01T00:00:00+05:30").getTime();
+const memoryHour = 60 * 60 * 1000;
+let memoryCurrent = 0;
+let memoryTicker = null;
+
+const memoryChapters = [
+{title:"A New Year with my favourite akka 🎀",time:"12:00 AM",theme:"Midnight Plum • Champagne Gold",text:`Happy New Year, Harini akkaaaa!!! 🥹🤍
+
+Another year has started, and before anything else, I wanted to thank you for being a part of my 2026. I honestly don't know how to put our entire friendship into a few words. We had days when we laughed over the smallest things, days when we talked continuously, days when even a small message from you made me happy, and days when we couldn't understand each other at all.
+
+But every part of this friendship became a memory for me. I don't want to remember only the difficult days. I want to remember the happiness too. The silly conversations, the teasing, the random messages, the way you called me Thambi, and all those little moments that probably looked ordinary to you but meant so much to me.
+
+I hope 2027 gives you countless reasons to smile, akka. You deserve a beautiful year. Happy New Year, my Harini akka! 🫶🏻`},
+{title:"How it all became special",time:"1:00 AM",theme:"Lavender • Silver",text:`Sometimes I wonder how an ordinary friendship became such an important part of my everyday life. We didn't need some huge occasion to make a moment special. Sometimes it was just a simple conversation, a random joke, or you calling me when I was standing alone.
+
+Do you remember how happy I used to get when I came to school in the morning and saw you? Even when you did something very small, I would remember it for the whole day. When you came near me, called me, or spent a little time with me, it genuinely made my day.
+
+I know I sometimes expected too much from those little moments. But I hope you understand that I appreciated them. I never needed every moment to be extraordinary. Some of my favourite memories are the simplest ones.
+
+Thank you for making ordinary school days feel memorable, akka. 🤍`},
+{title:"Our silly side 😂",time:"2:00 AM",theme:"Electric Violet • Bubblegum Pink",text:`Akkaaaa, one thing I definitely don't want to forget is how silly we could be together. The random teasing, the unexpected replies, the jokes that made absolutely no sense to anyone else, and those conversations where one of us would say something and the other would continue it.
+
+Even our nicknames deserve a separate memory. Riqoo, Sharikachu, Rikachu… 😂 Who even came up with all these? Somehow, even a simple nickname became something special between us.
+
+I hope you remember that side of us too. Not only the serious conversations, not only the arguments, not only the times we were upset. Remember the version of us that could laugh over the smallest things.
+
+I wish 2027 gives us more peaceful, happy moments like those. No unnecessary misunderstandings, no overthinking every little thing—just genuine happiness.`},
+{title:"The little things I remember",time:"3:00 AM",theme:"Powder Blue • Warm Cream",text:`You might not realise how much happiness your small actions gave me. I remember telling you how even something as simple as asking me to close my shirt button could make me happy. It sounds funny, right? 😂
+
+But that's what I mean. I didn't always need a big surprise or a grand gesture. Sometimes, a little care from you was enough. When you noticed me, called me, or came and stood with me when I was alone, those moments mattered.
+
+I also remember telling you how happy I felt when you gave me importance even when other people were around. Maybe I didn't always express it properly, but I appreciated those moments more than you knew.
+
+I hope you never think your little gestures went unnoticed. They didn't, akka. I remember them with a lot of happiness. 🥹`},
+{title:"You were there in difficult moments too",time:"4:00 AM",theme:"Deep Teal • Soft Mint",text:`There were moments when I wasn't feeling okay, and talking to you made things feel a little easier. Sometimes you comforted me, sometimes you corrected me, and sometimes you simply told me not to worry.
+
+I remember how you reminded me that people have their own perspectives and that I shouldn't take everything others say to heart. You didn't always agree with me, and I know you weren't supposed to. A genuine bond doesn't mean agreeing with everything.
+
+I am thankful for the times you tried to make me understand things, even when I didn't understand immediately. I should have listened more carefully instead of reacting from my emotions.
+
+Thank you for the moments when you tried to guide me, akka. I hope you know that those moments mattered too.`},
+{title:"Independence Day: A memory I cannot ignore",time:"5:00 AM",theme:"Saffron • Ivory • Green",text:`I remember the Independence Day period. We had misunderstandings, people were talking, and the whole situation became more complicated than it needed to be. I was scared of losing our friendship, and instead of calmly understanding what you were trying to explain, I kept asking whether you were angry, whether you still considered me your best friend, and whether we would remain the same.
+
+I was so caught up in my fear that I didn't properly consider how exhausting those repeated questions could become for you.
+
+You told me that people had their own perspectives. You also told me not to take everything to heart. I should have listened instead of repeatedly asking for reassurance.
+
+I am sorry for making that situation heavier. I never wanted you to feel that you had to keep proving that you cared about me. Your feelings mattered just as much as mine, and I should have remembered that.`},
+{title:"That Independence Day conversation",time:"6:00 AM",theme:"Dusk Blue • Muted Rose",text:`One thing from that day that stays with me is when you asked whether you were hurting me a lot. Even in the middle of our misunderstanding, you were thinking about how I felt.
+
+You also said that you had been hurt and that you didn't want to simply believe everything without understanding the situation. I should have respected that instead of becoming defensive.
+
+I remember saying that you were the last person I trusted in friendship. But trust shouldn't become a responsibility that one person has to carry alone. I should have shown you through my actions that I trusted you, rather than constantly asking you to reassure me.
+
+I'm sorry for the times I made you feel that your explanations weren't enough. I hope I become someone who listens better and understands you without making you repeat yourself.`},
+{title:"Teachers' Day",time:"7:00 AM",theme:"Burgundy • Antique Gold",text:`I remember our Teachers' Day conversation too. I asked whether I had done nothing for the event and whether the things I had done were not good enough.
+
+You explained that the invitation I made was nice, but some of the other things had already been given to me ready-made, and the invitation was made using AI. You also clarified that the stage decoration issue wasn't what you meant.
+
+I was worried about what you thought of my contribution, and I took the conversation personally. I should have listened to your actual point instead of immediately feeling that everything I did was being rejected.
+
+You weren't saying that the invitation was bad. You even said it was absolutely nice. I remember that too.
+
+I'm sorry if my reaction made it difficult for you to express an honest opinion. I should be able to accept your feedback without making you feel guilty for giving it.`},
+{title:"The times I didn't understand you",time:"8:00 AM",theme:"Dusty Rose • Mauve",text:`There were times when you tried to explain something, but I kept asking the same questions because I wanted an answer that would make me feel better.
+
+Sometimes you wanted space. Sometimes you didn't want to share something personal. Sometimes you simply didn't feel like talking. I should have understood that those feelings were valid even if I didn't like them.
+
+I remember you telling me that if you wanted to share something, you would tell me yourself. I should have respected that boundary instead of continuing to ask.
+
+I'm sorry for the times I made you feel pressured to explain yourself. You don't owe me every detail of your life, and being your brother doesn't mean I have to know everything.
+
+I want to learn to respect your space without making you feel that you're doing something wrong.`},
+{title:"The fight before the tour",time:"9:00 AM",theme:"Storm Navy • Silver",text:`Akka, I cannot write about our 2026 without mentioning the days before the tour.
+
+That conversation was one of the hardest moments for me. You told me that you didn't think we were meant to be friends anymore and that you wanted us to gradually stop talking. You said you had adjusted a lot and that you couldn't keep doing it forever.
+
+I kept calling you akka and asking you not to leave. I kept asking whether I was still your brother and whether you still wanted to stay in my life.
+
+But now I understand something important: while I was desperately trying to hold on to the bond, I wasn't giving enough attention to why you wanted distance in the first place.
+
+You asked me to consider you too. I should have done that much earlier.
+
+I'm sorry for making you feel that your feelings were being pushed aside just because I was afraid of losing you.`},
+{title:"The day before the tour",time:"10:00 AM",theme:"Misty Blue • Pale Lilac",text:`The day before the tour was supposed to be exciting. There was supposed to be happiness, preparation, and anticipation. But our conversations had already become so difficult.
+
+I remember how even calling you akka became complicated. You told me that hearing it repeatedly was annoying, and I still kept doing it because I was scared that things had changed.
+
+I should have understood that repeating the same words wouldn't solve what was happening between us.
+
+I wish that period had been different. I wish I had listened more, reacted less, and allowed you to express what you were feeling without turning every conversation into another discussion about whether you would leave.
+
+Even though that time was difficult, I don't want it to erase every happy memory we had before it.`},
+{title:"Your birthday and the emotions around it",time:"11:00 AM",theme:"Peach • Rose Gold",text:`I remember wishing you an advance happy birthday in the middle of that difficult conversation. It was such a strange feeling—being worried about our friendship while still wanting to wish you the happiest birthday.
+
+Even when things weren't okay, I wanted your day to be happy. I wanted you to smile, enjoy yourself, and have a beautiful birthday.
+
+I hope you know that my wishes for you were genuine. They weren't dependent on whether we were having a good conversation or whether you were upset with me.
+
+I wish I had handled the days around your birthday better. But I will always be grateful that I got to celebrate another year of your life and wish happiness for someone who became such an important part of my school days.
+
+Happy memories should never disappear just because difficult memories happened too.`},
+{title:"A little appreciation for you",time:"12:00 PM",theme:"Sage Green • Ivory",text:`Harini akka, I don't think I have properly thanked you for all the little ways you made me feel included.
+
+When I was alone and you called me, when you came near me, when you spoke to me even when you had other people around, and when you made time for a small conversation—those things made me happy.
+
+I know you had your own friends, responsibilities, work, and personal life. You couldn't always be available, and I should never have expected you to be.
+
+Still, I am thankful for the moments when you chose to spend a little time with me.
+
+I hope 2027 gives you people who notice your efforts too. People who appreciate your little gestures, respect your time, and make you feel valued without making you ask for it.`},
+{title:"The moments you made me laugh",time:"1:00 PM",theme:"Coral • Sunshine Yellow",text:`I wish I could put every funny conversation into this one message. The random jokes, your replies, my overexcited messages, and the way a normal conversation could suddenly become completely ridiculous. 😂
+
+Sometimes I would send something and wait for your reaction. Sometimes your reply would be so unexpected that I wouldn't know what to say.
+
+And then there were those moments when you teased me and I would keep explaining myself even though you were clearly having fun. That's very much us, isn't it?
+
+I don't want our friendship to be remembered only through serious conversations. I want to remember the laughter too.
+
+Thank you for being part of so many silly, random, and genuinely happy moments in my year. Those memories are precious to me.`},
+{title:"When you corrected me",time:"2:00 PM",theme:"Cobalt • Icy Blue",text:`You weren't always someone who simply agreed with me. Sometimes you corrected me, sometimes you told me I was overthinking, and sometimes you said things I didn't want to hear.
+
+I didn't always respond maturely. There were times when I became defensive or misunderstood your words. But I realise that being close to someone doesn't mean they should always tell us what we want to hear.
+
+I should have valued your honesty more.
+
+I'm sorry for the moments when you probably felt that you couldn't speak openly because I might misunderstand or become upset. I want to become better at listening to your opinions, even when they are different from mine.
+
+Thank you for being honest with me, akka. I hope I can learn from that.`},
+{title:"The things I should have done differently",time:"3:00 PM",theme:"Charcoal • Muted Lavender",text:`There are things I genuinely wish I had handled differently.
+
+I should not have repeatedly asked whether you hated me. I should not have assumed that a late reply meant you didn't care. I should not have made you explain your feelings again and again. I should not have treated every change in your mood as something I had to immediately solve.
+
+And most importantly, I should have understood that you are your own person. You have your own feelings, decisions, boundaries, and priorities.
+
+I'm sorry for the pressure I sometimes created. I know saying sorry doesn't automatically undo anything, so I want my actions to show that I am learning.
+
+You deserve to feel comfortable in a friendship, not constantly responsible for someone else's emotions.`},
+{title:"September and the loss of trust",time:"4:00 PM",theme:"Plum • Rose Gold",text:`I remember the conversation in September when you said you felt judged by me. You said that you had trusted me so much, but after what happened, you couldn't confidently use the word trust anymore.
+
+That conversation hurts to remember because I never wanted you to feel that way around me.
+
+You also said that you had started feeling like you didn't want to talk to me on some days because of things I did. I should have taken those words seriously instead of focusing only on how much I wanted things to return to normal.
+
+I'm sorry for making you feel judged. I'm sorry for the moments when my words or behaviour made you question whether you could be yourself around me.
+
+I can't demand that you trust me. I can only understand what went wrong and try to become someone who treats your trust more carefully.`},
+{title:"You don't have to be okay all the time",time:"5:00 PM",theme:"Forest Green • Pale Gold",text:`One thing I want you to remember in 2027 is that you don't have to pretend to be happy all the time.
+
+You can be tired. You can be upset. You can have days when you don't want to talk. You can have your own problems without having to explain every single thing to me.
+
+I hope you never feel that you need to hide your feelings just because I might overthink them.
+
+I want you to have a peaceful year, akka. I want you to enjoy your achievements, spend time with people who make you happy, and take care of yourself.
+
+And if there is ever a time when you need space, I want to respect it properly.
+
+Your happiness matters, even when it has nothing to do with me.`},
+{title:"Our akka-thambi bond",time:"6:00 PM",theme:"Royal Purple • Champagne",text:`I know we aren't connected by blood. But somewhere along the way, the words akka and thambi became meaningful to us.
+
+I remember how happy I felt when you called me Thambi. Even now, when I think about those little conversations, they bring back so many memories.
+
+But I also understand that a bond cannot be maintained by one person's expectations. It needs mutual care, understanding, and respect.
+
+I don't want you to feel that you have to be a particular version of yourself just to keep me happy. I want you to be comfortable being yourself.
+
+Thank you for the happiness that this bond brought into my life. Whatever 2027 holds, I hope it brings you peace and beautiful memories.`},
+{title:"The December conversations",time:"7:00 PM",theme:"Warm Amber • Cocoa",text:`December reminded me that things don't always have to be about big gestures.
+
+I remember telling you how simple things made me happy. I remember explaining that even a small wish or a little time together could mean more to me than something expensive or elaborate.
+
+I also remember you saying that you get happy for simple things too. That conversation reminded me that happiness doesn't always need a huge reason.
+
+I want to remember that side of us—the little things, the random talks, the teasing, and the way we could make an ordinary day feel special.
+
+Thank you for those moments, Harini akka. I hope you receive the same kind of simple happiness throughout this year.`},
+{title:"A thank-you I genuinely mean",time:"8:00 PM",theme:"Midnight Teal • Gold",text:`Thank you for every time you spoke to me when you didn't have to.
+
+Thank you for every time you called me, teased me, corrected me, or made me laugh.
+
+Thank you for the school memories, the random conversations, the nicknames, the little gestures, and the moments when you made me feel included.
+
+Thank you for being honest even when the truth was difficult for me to hear.
+
+And I'm sorry for every time I made things harder than they needed to be. I'm sorry for the times I didn't listen, the times I misunderstood you, and the times I made you feel pressured.
+
+I don't want this message to make you feel that you owe me anything. I simply wanted you to know that I appreciate the good things you brought into my life.`},
+{title:"If I could revisit 2026",time:"9:00 PM",theme:"Indigo • Moonlight Silver",text:`If I could revisit 2026, I wouldn't remove every difficult moment. Some of those moments taught me things I should have understood earlier.
+
+But I would definitely handle some conversations differently. I would listen before reacting. I would give you space when you needed it. I would stop assuming the worst. I would understand that your silence doesn't always mean something is wrong.
+
+And I would enjoy the happy moments without constantly worrying about whether they would change.
+
+I wish I had been more mature in certain situations. I wish I had made you feel understood instead of making you feel like you had to keep explaining yourself.
+
+Still, I am grateful for the memories we made. They are a part of my 2026 that I will always remember.`},
+{title:"What I wish for you",time:"10:00 PM",theme:"Sunset Orange • Deep Plum",text:`Akka, I hope 2027 is kind to you.
+
+I hope you achieve the things you've been working towards. I hope your efforts are recognised. I hope you get opportunities that make you proud of yourself.
+
+I hope you laugh until you forget what was bothering you. I hope you meet good people, make beautiful memories, and experience moments that you will remember for years.
+
+I hope you never doubt your abilities. I hope you feel appreciated, respected, and supported.
+
+And whenever you look back at this year, I hope there are more happy memories than difficult ones.
+
+You deserve happiness, Harini. Not just today, not just on special occasions, but throughout the year.`},
+{title:"Before this day ends",time:"11:00 PM",theme:"Black • Champagne Gold • Lavender",text:`It's almost the end of the first day of 2027, and I wanted to leave you with one final message.
+
+Thank you for being part of my story in 2026. Thank you for the laughter, the little gestures, the conversations, the memories, and even the lessons that came from our difficult moments.
+
+I'm sorry for the ways I hurt you. I know there were times when I didn't understand you properly, when I overthought, when I expected too much, and when I made you feel that your feelings weren't being heard. I don't want to repeat those mistakes.
+
+I don't expect you to forget anything or pretend that everything was perfect. I just hope that, when you remember our friendship, you remember the happy parts too.
+
+Once again, Happy New Year, Harini akkaaaa! May 2027 bring you endless happiness, success, peace, and beautiful memories.
+
+From your thambi,
+Shariq 🫶🏻🤍`}
+];
+
+function unlockMemoryGate() {
+  const input = document.getElementById("memoryPin");
+  const error = document.getElementById("memoryPinError");
+  if (!input || !error) return;
+  if (input.value === "2511") {
+    error.textContent = "";
+    input.value = "";
+    showScreen("memoryRoom");
+    startMemoryExperience();
+  } else {
+    error.textContent = "That isn't the right key. Try again 🤍";
+    input.value = "";
+    input.focus();
+  }
+}
+document.getElementById("memoryPin")?.addEventListener("keydown", e => {
+  if (e.key === "Enter") unlockMemoryGate();
+});
+
+function memoryUnlockedCount(now = Date.now()) {
+  if (adminPreview) return 24;
+  if (now < memoryStart) return 0;
+  return Math.min(24, Math.floor((now - memoryStart) / memoryHour) + 1);
+}
+function formatMemoryCountdown(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return [h,m,s].map(v => String(v).padStart(2,"0")).join(":");
+}
+function renderMemoryProgress(count) {
+  const grid = document.getElementById("memoryProgress");
+  if (!grid) return;
+  grid.innerHTML = "";
+  for (let i=0;i<24;i++) {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "memory-dot " + (i<count ? "unlocked" : "locked") + (i===memoryCurrent ? " current" : "");
+    item.textContent = String(i+1).padStart(2,"0");
+    item.setAttribute("aria-label", i<count ? `Open memory ${i+1}` : `Memory ${i+1} locked`);
+    item.disabled = i>=count;
+    if (i<count) item.addEventListener("click", () => openMemoryChapter(i));
+    grid.appendChild(item);
+  }
+}
+function openMemoryChapter(index) {
+  const count = memoryUnlockedCount();
+  if (index < 0 || index >= count || index >= 24) return;
+  memoryCurrent = index;
+  const chapter = memoryChapters[index];
+  const room = document.getElementById("memoryRoom");
+  room.dataset.chapter = String(index+1);
+  document.getElementById("memoryTime").textContent = chapter.time;
+  document.getElementById("memoryTitle").textContent = chapter.title;
+  document.getElementById("memoryFooter").textContent = index === 23
+    ? "24 / 24 • Every hour. Every memory."
+    : `${index+1} / 24 • Every hour. Every memory.`;
+  const message = document.getElementById("memoryMessage");
+  message.replaceChildren();
+  chapter.text.split(/\n\s*\n/).forEach((paragraph, i) => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    p.style.animationDelay = `${Math.min(i*0.18,1.4)}s`;
+    message.appendChild(p);
+  });
+  document.getElementById("memoryPrev").disabled = index === 0;
+  document.getElementById("memoryNext").disabled = index >= count-1;
+  renderMemoryProgress(count);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateMemoryClock() {
+  const now = Date.now();
+  const count = memoryUnlockedCount(now);
+  const clock = document.getElementById("memoryClock");
+  const status = document.getElementById("memoryStatus");
+  if (!clock || !status) return;
+  if (count < 24) {
+    const nextAt = memoryStart + count * memoryHour;
+    clock.textContent = formatMemoryCountdown(nextAt-now);
+    status.textContent = count === 0
+      ? "Your first memory unlocks at midnight. The chapters will arrive one by one."
+      : `Memory ${count+1} unlocks in • ${formatMemoryCountdown(nextAt-now)}`;
+  } else {
+    clock.textContent = "24 / 24";
+    status.textContent = "All 24 memories are here. Take your time. 🤍";
+  }
+  if (count > 0) {
+    const card = document.getElementById("memoryCard");
+    const wasHidden = card.style.display === "none";
+    card.style.display = "";
+    document.getElementById("memoryPrev").style.display = "";
+    document.getElementById("memoryNext").style.display = "";
+    if (wasHidden || memoryCurrent >= count) openMemoryChapter(wasHidden ? 0 : count-1);
+  }
+  document.getElementById("memoryClosing").style.display = count === 24 ? "block" : "none";
+  renderMemoryProgress(count);
+}
+function startMemoryExperience() {
+  updateMemoryClock();
+  if (memoryTicker) clearInterval(memoryTicker);
+  memoryTicker = setInterval(updateMemoryClock,1000);
+  const count = memoryUnlockedCount();
+  if (count > 0) openMemoryChapter(count-1);
+  else {
+    memoryCurrent = 0;
+    document.getElementById("memoryCard").style.display = "none";
+    document.getElementById("memoryPrev").style.display = "none";
+    document.getElementById("memoryNext").style.display = "none";
+  }
+}
+
 
 
 /* ── LITTLE INTERACTIVE SURPRISES ─────────────────────────── */
