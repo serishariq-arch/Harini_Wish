@@ -647,20 +647,6 @@ button:active { transform: scale(.96); }
   box-shadow: 0 0 12px rgba(212,175,55,.7);
   transition: width .12s linear;
 }
-#page-dots {
-  position: fixed; left: 18px; top: 50%; transform: translateY(-50%);
-  z-index: 12; display: flex; flex-direction: column; gap: 11px;
-}
-#page-dots button {
-  width: 8px; height: 8px; min-width: 8px; padding: 0; margin: 0;
-  border-radius: 50%; background: rgba(200,180,239,.42);
-  border: 1px solid rgba(243,223,155,.45); box-shadow: none;
-  transition: transform .3s, background .3s, box-shadow .3s;
-}
-#page-dots button.current {
-  background: var(--gold-soft); transform: scale(1.65);
-  box-shadow: 0 0 12px rgba(212,175,55,.8);
-}
 #surprise-toast {
   position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
   z-index: 10002; opacity: 0; pointer-events: none;
