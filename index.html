@@ -1863,6 +1863,14 @@ From your thambi,
 Shariq 🫶🏻🤍`}
 ];
 
+const memoryLevelPins = [
+  "1201", "1302", "1403", "1504",
+  "1605", "1706", "1807", "1908",
+  "2009", "2110", "2211", "2312",
+  "2413", "2514", "2615", "2716",
+  "2817", "2918", "3019", "3120",
+  "3221", "3322", "3423", "3524"
+];
 function unlockMemoryGate() {
   const input = document.getElementById("memoryPin");
   const error = document.getElementById("memoryPinError");
@@ -1897,15 +1905,30 @@ function formatMemoryCountdown(ms) {
 function renderMemoryProgress(count) {
   const grid = document.getElementById("memoryProgress");
   if (!grid) return;
+
   grid.innerHTML = "";
-  for (let i=0;i<24;i++) {
+
+  for (let i = 0; i < 24; i++) {
     const item = document.createElement("button");
+
     item.type = "button";
-    item.className = "memory-dot " + (i<count ? "unlocked" : "locked") + (i===memoryCurrent ? " current" : "");
-    item.textContent = String(i+1).padStart(2,"0");
-    item.setAttribute("aria-label", i<count ? `Open memory ${i+1}` : `Memory ${i+1} locked`);
-    item.disabled = i>=count;
-    if (i<count) item.addEventListener("click", () => openMemoryChapter(i));
+    item.className = "memory-dot " +
+      (i < count ? "unlocked" : "locked") +
+      (i === memoryCurrent ? " current" : "");
+
+    item.textContent = String(i + 1).padStart(2, "0");
+
+    item.setAttribute(
+      "aria-label",
+      i < count ? `Open memory ${i + 1}` : `Memory ${i + 1} locked`
+    );
+
+    item.disabled = i >= count;
+
+    if (i < count) {
+      item.addEventListener("click", () => unlockMemoryLevel(i));
+    }
+
     grid.appendChild(item);
   }
 }
@@ -1950,26 +1973,29 @@ function updateMemoryClock() {
     clock.textContent = "24 / 24";
     status.textContent = "All 24 memories are here. Take your time. 🤍";
   }
-  if (count > 0) {
-    const card = document.getElementById("memoryCard");
-    const wasHidden = card.style.display === "none";
-    card.style.display = "";
-    document.getElementById("memoryPrev").style.display = "";
-    document.getElementById("memoryNext").style.display = "";
-    if (wasHidden || memoryCurrent >= count) openMemoryChapter(wasHidden ? 0 : count-1);
-  }
+const card = document.getElementById("memoryCard");
+
+if (count === 0) {
+  card.style.display = "none";
+  document.getElementById("memoryPrev").style.display = "none";
+  document.getElementById("memoryNext").style.display = "none";
+}
   document.getElementById("memoryClosing").style.display = count === 24 ? "block" : "none";
   renderMemoryProgress(count);
 }
 function startMemoryExperience() {
   updateMemoryClock();
+
   if (memoryTicker) clearInterval(memoryTicker);
-  memoryTicker = setInterval(updateMemoryClock,1000);
+
+  memoryTicker = setInterval(updateMemoryClock, 1000);
+
   const count = memoryUnlockedCount();
-  if (count > 0) openMemoryChapter(count-1);
-  else {
+
+  document.getElementById("memoryCard").style.display = "none";
+
+  if (count === 0) {
     memoryCurrent = 0;
-    document.getElementById("memoryCard").style.display = "none";
     document.getElementById("memoryPrev").style.display = "none";
     document.getElementById("memoryNext").style.display = "none";
   }
@@ -2078,7 +2104,29 @@ const previousCountdown = {};
 
 /* Gentle keyboard navigation between chapters. */
 
+function unlockMemoryLevel(index) {
+  const count = memoryUnlockedCount();
 
+  // Check whether this level is unlocked
+  if (index < 0 || index >= count || index >= 24) {
+    alert("This memory is still locked! Wait for its countdown. 🤍");
+    return;
+  }
+
+  // Ask for the level PIN
+  const enteredPin = prompt(
+    `🔐 Enter PIN for Level ${index + 1}`
+  );
+
+  if (enteredPin === null) return;
+
+  // Verify PIN
+  if (enteredPin.trim() === memoryLevelPins[index]) {
+    openMemoryChapter(index);
+  } else {
+    alert("Incorrect PIN! Try again. 🤍");
+  }
+}
 </script>
 
 </body>
