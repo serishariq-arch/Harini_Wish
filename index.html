@@ -2101,31 +2101,7 @@ if (i < count) {
     grid.appendChild(item);
   }
 }
-function openMemoryChapter(index) {
-  const count = memoryUnlockedCount();
-  if (index < 0 || index >= count || index >= 24) return;
-  memoryCurrent = index;
-  const chapter = memoryChapters[index];
-  const room = document.getElementById("memoryRoom");
-  room.dataset.chapter = String(index+1);
-  document.getElementById("memoryTime").textContent = chapter.time;
-  document.getElementById("memoryTitle").textContent = chapter.title;
-  document.getElementById("memoryFooter").textContent = index === 23
-    ? "24 / 24 • Every hour. Every memory."
-    : `${index+1} / 24 • Every hour. Every memory.`;
-  const message = document.getElementById("memoryMessage");
-  message.replaceChildren();
-  chapter.text.split(/\n\s*\n/).forEach((paragraph, i) => {
-    const p = document.createElement("p");
-    p.textContent = paragraph;
-    p.style.animationDelay = `${Math.min(i*0.18,1.4)}s`;
-    message.appendChild(p);
-  });
-  document.getElementById("memoryPrev").disabled = index === 0;
-  document.getElementById("memoryNext").disabled = index >= count-1;
-  renderMemoryProgress(count);
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+
 function updateMemoryClock() {
   const now = Date.now();
   const count = memoryUnlockedCount(now);
@@ -2269,29 +2245,7 @@ const previousCountdown = {};
 
 /* Gentle keyboard navigation between chapters. */
 
-function unlockMemoryLevel(index) {
-  const count = memoryUnlockedCount();
 
-  // Check whether this level is unlocked
-  if (index < 0 || index >= count || index >= 24) {
-    alert("This memory is still locked! Wait for its countdown. 🤍");
-    return;
-  }
-
-  // Ask for the level PIN
-  const enteredPin = prompt(
-    `🔐 Enter PIN for Level ${index + 1}`
-  );
-
-  if (enteredPin === null) return;
-
-  // Verify PIN
-  if (enteredPin.trim() === memoryLevelPins[index]) {
-    openMemoryChapter(index);
-  } else {
-    alert("Incorrect PIN! Try again. 🤍");
-  }
-}
 let selectedMemoryLevel = 0;
 
 function openLevelPinPage(index) {
