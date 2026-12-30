@@ -715,7 +715,6 @@ footer { letter-spacing: .04em; }
   #ambient-layer *, .hero::before, .card::after { animation: none !important; }
 }
 
- 
 </style>
 </head>
 
@@ -761,8 +760,6 @@ WAIT FOR IT PRINCESSSS!!👑🫶🏼
 <!-- COUNTDOWN PAGE -->
 <section class="screen" id="countdown">
   <div class="content">
-        <div class="waiting-glow">🎁</div>
-
     <div class="small">The next chapter begins in</div>
     <h2>Until 2027 ✨</h2>
     <p>A new year. New memories. The same special bond.</p>
@@ -773,9 +770,7 @@ WAIT FOR IT PRINCESSSS!!👑🫶🏼
       <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
       <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
     </div>
-<p class="waiting-message" id="waitingMessage">
-  Something special is waiting for midnight...
-</p>
+
     <div class="card">
       <h3>Something is waiting for you...</h3>
       <p>Until then, let the little trailer play and enjoy the memories.</p>
@@ -1395,92 +1390,14 @@ const previousCountdown = {};
 /* Gentle keyboard navigation between chapters. */
 document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
-
   const ids = ["welcome", "countdown", "bond", "song", "letter", "final"];
   const active = document.querySelector(".screen.active");
-
-  if (!active) return;
-
-  const index = ids.indexOf(active.id);
-  const unlocked = Date.now() >= newYear || adminPreview;
-
-  if (event.key === "ArrowRight" && index < ids.length - 1) {
-    if (active.id === "countdown" && !unlocked) return;
-    showScreen(ids[index + 1]);
-  }
-
-  if (event.key === "ArrowLeft" && index > 0) {
-    showScreen(ids[index - 1]);
-  }
+  const index = ids.indexOf(active?.id);
+  if (event.key === "ArrowRight" && index < ids.length - 1) showScreen(ids[index + 1]);
+  if (event.key === "ArrowLeft" && index > 0) showScreen(ids[index - 1]);
 });
-#countdown {
-  overflow: hidden;
-}
 
-#countdown .content {
-  position: relative;
-  z-index: 2;
-}
-
-.waiting-glow {
-  width: 160px;
-  height: 160px;
-  margin: 25px auto;
-  display: grid;
-  place-items: center;
-  font-size: 65px;
-  border: 1px solid #d4af37;
-  border-radius: 50%;
-  box-shadow: 0 0 35px #b19cd955;
-  animation: waitingPulse 3s infinite ease-in-out;
-}
-
-.waiting-message {
-  color: #d4af37;
-  min-height: 50px;
-  font-style: italic;
-  transition: opacity 0.6s;
-}
-
-@keyframes waitingPulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 20px #b19cd955;
-  }
-  50% {
-    transform: scale(1.08);
-    box-shadow: 0 0 50px #d4af3788;
-  }
-}
-const waitingMessages = [
-  "Something special is waiting for midnight...",
-  "A little surprise is getting ready...",
-  "Some moments are worth waiting for...",
-  "The countdown is getting closer...",
-  "A new year, a new beginning...",
-  "Almost time to open your surprise..."
-];
-
-let messageIndex = 0;
-
-setInterval(() => {
-  const message = document.getElementById("waitingMessage");
-
-  if (!message) return;
-
-  message.style.opacity = "0";
-
-  setTimeout(() => {
-    messageIndex =
-      (messageIndex + 1) % waitingMessages.length;
-
-    message.textContent = waitingMessages[messageIndex];
-    message.style.opacity = "1";
-  }, 600);
-
-}, 5000);
 </script>
 
 </body>
 </html>
-
